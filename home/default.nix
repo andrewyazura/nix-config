@@ -24,6 +24,7 @@
     ./obs
     ./polybar
     ./profiles
+    ./quickshell
     ./ssh
     ./theme
     ./tmux

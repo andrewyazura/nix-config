@@ -75,6 +75,7 @@
     asusd.enable = true;
     supergfxd.enable = true;
     tlp.enable = false;
+    upower.enable = true;
     xserver.videoDrivers = [ "nvidia" ];
   };
 
