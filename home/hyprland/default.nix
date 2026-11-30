@@ -27,7 +27,10 @@ let
   system = pkgs.stdenv.hostPlatform.system;
   hyprlandPkgs = inputs.hyprland.packages.${system};
 
-  binds = import ./binds.nix { inherit lib lockCommand; };
+  binds = import ./binds.nix {
+    inherit lib lockCommand;
+    quitApp = getExe (pkgs.callPackage ./quit-app.nix { });
+  };
 
   mkGrid =
     size:

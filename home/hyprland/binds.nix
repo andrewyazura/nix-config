@@ -1,4 +1,8 @@
-{ lib, lockCommand }:
+{
+  lib,
+  lockCommand,
+  quitApp,
+}:
 let
   mkLua = lib.generators.mkLuaInline;
   mkBind = bind: command: {
@@ -71,7 +75,8 @@ in
     (mkBind "ALT + SPACE" "hl.dsp.exec_cmd('hyprlauncher')")
     (mkBind "CTRL + ALT + Q" "hl.dsp.exec_cmd('${lockCommand}')")
 
-    (mkBind "ALT + Q" "hl.dsp.window.close()")
+    (mkBind "ALT + Q" "hl.dsp.exec_cmd('${quitApp} window')")
+    (mkBind "ALT + W" "hl.dsp.window.close()")
 
     (mkBind "SUPER + H" "function() hl.dispatch(hl.dsp.focus({ direction = 'left' })); hl.dispatch(hl.dsp.window.bring_to_top()) end")
     (mkBind "SUPER + J" "function() hl.dispatch(hl.dsp.focus({ direction = 'down' })); hl.dispatch(hl.dsp.window.bring_to_top()) end")
