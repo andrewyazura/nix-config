@@ -7,7 +7,7 @@
 with lib;
 let
   cfg = config.modules.theme;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
 
   roles = [
     "WindowText"

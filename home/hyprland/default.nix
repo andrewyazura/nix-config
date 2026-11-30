@@ -8,7 +8,8 @@
 with lib;
 let
   cfg = config.modules.hyprland;
-  palette = import ../../common/colors.nix;
+  theme = import ../../common/theme.nix;
+  palette = theme.colors;
 
   argb = c: "0xFF${removePrefix "#" c}";
   unbrighten =
@@ -36,7 +37,7 @@ let
         -size ${size} tile:mpr:cell $out
     '';
 
-  gutter = 12;
+  gutter = theme.spacing.gutter;
 
   focusGradient = {
     colors = [
@@ -47,28 +48,17 @@ let
   };
 
   launcher = rec {
-    fontSize = 15;
+    fontSize = theme.fonts.size.launcher;
     rows = 3;
     height = 45 + rows * (2 * fontSize + 4) + (rows - 1) * 2;
   };
 
-  lockTheme = pkgs.writeText "Theme.qml" ''
-    pragma Singleton
-    import QtQuick
-    import Quickshell
-
-    Singleton {
-    ${concatStrings (
-      mapAttrsToList (name: value: "    readonly property color ${name}: \"${value}\"\n") palette
-    )}
-        readonly property string wallpaper: "file://${wallpapers.starfield-noise}"
-    }
-  '';
-
   lockShell = pkgs.runCommand "quickshell-lock" { nativeBuildInputs = [ pkgs.qt6.qtshadertools ]; } ''
     cp -r ${./lock} $out
     chmod -R u+w $out
-    cp ${lockTheme} $out/Theme.qml
+    cp ${pkgs.callPackage ../theme/qml.nix { }} $out/Theme.qml
+    substituteInPlace $out/LockSurface.qml \
+      --replace-fail '@wallpaper@' 'file://${wallpapers.starfield-noise}'
     qsb --qt6 -o $out/glitch.frag.qsb $out/glitch.frag
   '';
 
@@ -158,7 +148,7 @@ in
           general = {
             gaps_in = gutter / 2;
             gaps_out = gutter;
-            border_size = 2;
+            border_size = theme.border.window;
             col = {
               active_border = focusGradient;
               inactive_border = palette.overlay;
@@ -173,7 +163,7 @@ in
           };
 
           decoration = {
-            rounding = 10;
+            rounding = theme.radius.window;
             blur.enabled = false;
             shadow.enabled = false;
             active_opacity = 1.0;
@@ -191,11 +181,11 @@ in
             };
             groupbar = {
               gradients = true;
-              gradient_rounding = 6;
+              gradient_rounding = theme.radius.groupbar;
               height = 20;
               indicator_height = 0;
-              font_family = "Noto Sans CJK JP";
-              font_size = 12;
+              font_family = theme.fonts.sans;
+              font_size = theme.fonts.size.groupbar;
               font_weight_active = "medium";
               font_weight_inactive = "medium";
               text_color = palette.bg;
@@ -344,11 +334,11 @@ in
       link_text = ${argb palette.blue}
       accent = ${argb palette.accent}
       accent_secondary = ${argb palette.accentAlt}
-      rounding_large = 14
-      rounding_small = 8
+      rounding_large = ${toString theme.radius.launcherLarge}
+      rounding_small = ${toString theme.radius.launcherSmall}
       font_size = ${toString launcher.fontSize}
-      font_family = Noto Sans CJK JP
-      font_family_monospace = JetBrainsMono Nerd Font
+      font_family = ${theme.fonts.sans}
+      font_family_monospace = ${theme.fonts.mono}
     '';
 
     systemd.user.services.hyprlauncher.Unit.X-Restart-Triggers = [

@@ -2,7 +2,7 @@
 with lib;
 let
   cfg = config.modules.yazi;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
 in
 {
   options.modules.yazi = {

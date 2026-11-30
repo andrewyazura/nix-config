@@ -7,7 +7,7 @@
 with lib;
 let
   cfg = config.modules.tmux;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
   cleanResurrectBin = pkgs.runCommand "clean-resurrect" { nativeBuildInputs = [ pkgs.zig ]; } ''
     export XDG_CACHE_HOME=$(mktemp -d)
     zig build-exe ${./clean-resurrect.zig} -O ReleaseSafe -femit-bin=clean-resurrect

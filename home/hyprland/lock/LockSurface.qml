@@ -20,7 +20,7 @@ WlSessionLockSurface {
 
     Image {
         anchors.fill: parent
-        source: Theme.wallpaper
+        source: "@wallpaper@"
         fillMode: Image.PreserveAspectCrop
     }
 
@@ -35,7 +35,7 @@ WlSessionLockSurface {
         anchors.verticalCenterOffset: 190
         text: Qt.formatTime(clock.date, "HH:mm")
         color: Theme.bright
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontMono
         font.weight: Font.DemiBold
         font.pointSize: 120
     }
@@ -45,7 +45,7 @@ WlSessionLockSurface {
         anchors.verticalCenterOffset: 300
         text: Qt.formatDate(clock.date, "dddd dd MMMM").toUpperCase()
         color: Theme.text
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontMono
         font.pointSize: 18
         font.weight: Font.DemiBold
         font.letterSpacing: 8
@@ -58,7 +58,7 @@ WlSessionLockSurface {
         anchors.verticalCenterOffset: 348
         text: Quickshell.env("USER")
         color: Theme.text
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.fontMono
         font.pointSize: 16
         font.weight: Font.DemiBold
         layer.enabled: true
@@ -72,7 +72,7 @@ WlSessionLockSurface {
         height: 50
         radius: height / 2
         color: Theme.bg
-        border.width: 1
+        border.width: Theme.borderPanel
         border.color: surface.context.checking ? Theme.accentAlt : surface.failed ? Theme.red : Theme.overlay
 
         TextInput {
@@ -111,7 +111,7 @@ WlSessionLockSurface {
             anchors.centerIn: parent
             visible: input.text === ""
             textFormat: Text.StyledText
-            font.family: "JetBrainsMono Nerd Font"
+            font.family: Theme.fontMono
             font.pointSize: 12
             font.weight: Font.DemiBold
             color: surface.failed ? Theme.red : Theme.text

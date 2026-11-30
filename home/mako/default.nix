@@ -6,7 +6,9 @@
 with lib;
 let
   cfg = config.modules.mako;
-  colors = import ../../common/colors.nix;
+  theme = import ../../common/theme.nix;
+  colors = theme.colors;
+  edge = toString theme.spacing.edge;
 in
 {
   options.modules.mako = {
@@ -19,18 +21,18 @@ in
       settings = {
         anchor = "top-right";
         layer = "overlay";
-        margin = "0,10,10";
-        padding = 12;
+        margin = "0,${edge},${edge}";
+        padding = theme.spacing.padding;
         width = 380;
         height = 160;
         default-timeout = 5000;
 
-        font = "Noto Sans CJK JP 11";
+        font = "${theme.fonts.sans} ${toString theme.fonts.size.notification}";
         background-color = colors.bg;
         text-color = colors.text;
         border-color = colors.overlay;
-        border-size = 1;
-        border-radius = 12;
+        border-size = theme.border.panel;
+        border-radius = theme.radius.notification;
         progress-color = "over ${colors.raised}";
 
         icons = true;

@@ -33,7 +33,7 @@ in
 
       config =
         let
-          colors = import ../../common/colors.nix;
+          colors = (import ../../common/theme.nix).colors;
         in
         {
           "bar/top" = {

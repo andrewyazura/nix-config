@@ -1,4 +1,4 @@
-with import ./colors.nix;
+with (import ./theme.nix).colors;
 [
   bg
   red

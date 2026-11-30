@@ -6,7 +6,7 @@
 with lib;
 let
   cfg = config.modules.lazygit;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
 in
 {
   options.modules.lazygit = {

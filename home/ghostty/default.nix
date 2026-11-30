@@ -7,7 +7,7 @@
 with lib;
 let
   cfg = config.modules.ghostty;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   mock = pkgs.emptyDirectory // {
     meta = {

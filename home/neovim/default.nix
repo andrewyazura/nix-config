@@ -7,7 +7,7 @@
 with lib;
 let
   cfg = config.modules.neovim;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
 
   base16 = with colors; {
     base00 = bg;

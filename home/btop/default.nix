@@ -2,7 +2,7 @@
 with lib;
 let
   cfg = config.modules.btop;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
 in
 {
   options.modules.btop = {

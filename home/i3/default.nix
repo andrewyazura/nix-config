@@ -16,7 +16,7 @@ in
   config = mkIf cfg.enable {
     xsession.windowManager.i3 =
       let
-        palette = import ../../common/colors.nix;
+        palette = (import ../../common/theme.nix).colors;
       in
       {
         enable = true;

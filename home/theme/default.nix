@@ -8,7 +8,8 @@ with lib;
 let
   cfg = config.modules.theme;
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
-  colors = import ../../common/colors.nix;
+  theme = import ../../common/theme.nix;
+  colors = theme.colors;
 
   surfaces = {
     window = colors.bg;
@@ -44,9 +45,9 @@ in
     gtk = mkIf isLinux {
       enable = true;
       font = {
-        name = "Noto Sans CJK JP";
+        name = theme.fonts.sans;
         package = pkgs.noto-fonts-cjk-sans;
-        size = 11;
+        size = theme.fonts.size.gtk;
       };
       theme = {
         name = "adw-gtk3-dark";

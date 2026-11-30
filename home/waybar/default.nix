@@ -7,7 +7,7 @@
 with lib;
 let
   cfg = config.modules.waybar;
-  colors = import ../../common/colors.nix;
+  colors = (import ../../common/theme.nix).colors;
   gap = "<span letter_spacing='4608'> </span>";
   icon = glyph: "<span color='${colors.accent}'>${glyph}</span>${gap}";
 
