@@ -6,7 +6,7 @@ PanelWindow {
     id: bar
 
     required property ShellScreen modelData
-    readonly property bool overlayOpen: panel.visible || calendar.visible
+    readonly property bool overlayOpen: panel.visible || calendar.visible || song.visible
 
     screen: modelData
     anchors {
@@ -38,7 +38,13 @@ PanelWindow {
             onClicked: calendar.visible = !calendar.visible
         }
 
-        NowPlaying {}
+        NowPlaying {
+            id: media
+
+            onClicked: song.visible = !song.visible
+            onPlayerChanged: if (!player)
+                song.visible = false
+        }
     }
 
     Row {
@@ -78,6 +84,18 @@ PanelWindow {
 
         Calendar {
             id: month
+        }
+    }
+
+    Overlay {
+        id: song
+
+        screen: bar.screen
+        offset: Theme.spacingBarTop + bar.implicitHeight + 8
+
+        SongCard {
+            player: media.player
+            active: song.visible
         }
     }
 }

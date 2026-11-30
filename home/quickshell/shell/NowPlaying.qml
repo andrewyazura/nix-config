@@ -12,6 +12,8 @@ Row {
     }
     readonly property bool playing: player?.isPlaying ?? false
 
+    signal clicked
+
     anchors.verticalCenter: parent?.verticalCenter
     visible: player !== null
     spacing: 14
@@ -88,8 +90,7 @@ Row {
 
         MouseArea {
             anchors.fill: parent
-            onClicked: if (media.player?.canTogglePlaying)
-                media.player.togglePlaying()
+            onClicked: media.clicked()
         }
     }
 }
