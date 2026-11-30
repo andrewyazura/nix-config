@@ -4,7 +4,7 @@
   ...
 }:
 let
-  backupDir = "/disk_alpha/backups/restic";
+  backupDir = "/disk_alpha/restic";
 in
 {
   users.users.restic = {
@@ -29,6 +29,12 @@ in
       group = "restic";
       mode = "0400";
     };
+  };
+
+  systemd.tmpfiles.settings.restic-copy-from-drive.${backupDir}.d = {
+    user = "restic";
+    group = "restic";
+    mode = "0700";
   };
 
   systemd.services.restic-copy-from-drive = {
@@ -70,10 +76,7 @@ in
       Type = "oneshot";
       User = "restic";
       Group = "restic";
-      ExecStartPre = [
-        "+${pkgs.util-linux}/bin/mountpoint -q /disk_alpha"
-        "+${pkgs.coreutils}/bin/install -d -o restic -g restic -m 0700 ${backupDir}"
-      ];
+      ExecStartPre = "${pkgs.util-linux}/bin/mountpoint -q /disk_alpha";
       CacheDirectory = "restic-copy-from-drive";
       CacheDirectoryMode = "0700";
       ReadWritePaths = [ backupDir ];
