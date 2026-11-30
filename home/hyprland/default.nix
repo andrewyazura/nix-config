@@ -370,10 +370,6 @@ in
 
     };
 
-    programs = {
-      waybar.systemd.targets = [ "hyprland-session.target" ];
-    };
-
     home.pointerCursor = {
       enable = true;
       package = pkgs.bibata-cursors;

@@ -36,9 +36,10 @@
     modules = {
       mako.enable = true;
 
-      waybar = {
+      quickshell = {
         enable = true;
         battery.enable = true;
+        brightness.enable = true;
       };
 
       hyprland = {

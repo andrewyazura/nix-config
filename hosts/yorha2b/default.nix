@@ -49,7 +49,7 @@
     modules = {
       gnome.enable = false;
       mako.enable = true;
-      waybar = {
+      quickshell = {
         enable = true;
         networkInterface = "wlp4s0";
       };

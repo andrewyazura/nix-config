@@ -31,7 +31,6 @@
     ./tuple
     ./vesktop
     ./video-editing
-    ./waybar
     ./yazi
     ./zsh
   ];
