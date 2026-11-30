@@ -80,6 +80,8 @@ in
           "ssh-env"
         ];
         window-decoration = "server";
+        window-inherit-working-directory = false;
+        working-directory = "home";
       }
       // optionalAttrs isDarwin {
         font-thicken = true;
