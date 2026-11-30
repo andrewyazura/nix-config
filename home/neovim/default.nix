@@ -54,7 +54,10 @@ in
           typescript
           zls
         ]
-        ++ lib.optional pkgs.stdenv.hostPlatform.isLinux (import ./kotlin-lsp.nix { inherit pkgs; });
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+          (import ./kotlin-lsp.nix { inherit pkgs; })
+          pkgs.qt6.qtdeclarative
+        ];
 
       plugins = with pkgs.vimPlugins; [
         {
@@ -156,6 +159,7 @@ in
             p.markdown_inline
             p.nix
             p.python
+            p.qmljs
             p.regex
             p.rust
             p.sql

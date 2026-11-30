@@ -111,6 +111,20 @@ vim.lsp.config("zls", {
 	root_markers = { "build.zig" },
 })
 
+vim.lsp.enable("qmlls")
+vim.lsp.config("qmlls", {
+	cmd = { "qmlls" },
+	filetypes = { "qml" },
+	handlers = {
+		["textDocument/publishDiagnostics"] = function(err, result, ctx)
+			result.diagnostics = vim.tbl_filter(function(diagnostic)
+				return diagnostic.source == "domParsing"
+			end, result.diagnostics)
+			vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx)
+		end,
+	},
+})
+
 vim.keymap.set("n", "grd", vim.lsp.buf.definition, { desc = "vim.lsp.buf.definition()" })
 vim.keymap.set("n", "grl", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, { desc = "Signature help" })
