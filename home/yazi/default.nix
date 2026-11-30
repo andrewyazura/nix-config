@@ -57,7 +57,7 @@ in
             bold = true;
           };
           find_position = {
-            fg = colors.pink;
+            fg = colors.purple;
             bg = "reset";
             bold = true;
           };
@@ -176,7 +176,7 @@ in
             fg = colors.accent;
           };
           active = {
-            fg = colors.pink;
+            fg = colors.purple;
             bold = true;
           };
         };
@@ -198,7 +198,7 @@ in
             fg = colors.accent;
           };
           hovered = {
-            fg = colors.pink;
+            fg = colors.purple;
             bold = true;
           };
         };
@@ -214,7 +214,7 @@ in
             fg = colors.subtle;
           };
           desc = {
-            fg = colors.pink;
+            fg = colors.purple;
           };
           separator = "  ";
           separator_style = {
@@ -227,7 +227,7 @@ in
             fg = colors.accentAlt;
           };
           run = {
-            fg = colors.pink;
+            fg = colors.purple;
           };
           hovered = {
             reversed = true;

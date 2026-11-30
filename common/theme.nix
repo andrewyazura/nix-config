@@ -1,24 +1,25 @@
 {
   colors = rec {
-    bg = "#000000";
-    surface = "#05070b";
-    raised = "#0c1018";
-    overlay = "#192030";
-    muted = "#3a4559";
-    subtle = "#6e7d96";
-    text = "#b4c0d4";
-    bright = "#e4eaf5";
+    sunken = "#1d2021";
+    bg = "#282828";
+    surface = "#32302f";
+    raised = "#3c3836";
+    overlay = "#504945";
+    muted = "#7c6f64";
+    subtle = "#a89984";
+    text = "#ebdbb2";
+    bright = "#fbf1c7";
 
-    accent = blue;
-    accentAlt = "#b9a2ff";
+    accent = green;
+    accentAlt = aqua;
 
-    red = "#f28b9b";
-    green = "#8fd4a9";
-    yellow = "#ebd38f";
-    blue = "#8db0ff";
-    pink = "#d7a2f2";
-    teal = "#7fd3dc";
-    indigo = "#a6b4ff";
+    red = "#fb4934";
+    green = "#b8bb26";
+    yellow = "#fabd2f";
+    blue = "#83a598";
+    purple = "#d3869b";
+    aqua = "#8ec07c";
+    orange = "#fe8019";
   };
 
   fonts = {

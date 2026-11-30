@@ -1,19 +1,19 @@
 with (import ./theme.nix).colors;
 [
   bg
+  "#cc241d"
+  "#98971a"
+  "#d79921"
+  "#458588"
+  "#b16286"
+  "#689d6a"
+  subtle
+  "#928374"
   red
   green
   yellow
   blue
-  pink
-  teal
+  purple
+  aqua
   text
-  subtle
-  "#edacbb"
-  "#addcc4"
-  "#e9dbb3"
-  "#abc4fc"
-  "#dcbbf3"
-  "#a2dbe5"
-  bright
 ]

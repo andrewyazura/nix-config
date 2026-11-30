@@ -52,7 +52,7 @@ let
     HighlightedText = bg;
     Accent = accent;
     Link = blue;
-    LinkVisited = pink;
+    LinkVisited = purple;
     NoRole = bg;
     ToolTipBase = bg;
     ToolTipText = text;

@@ -7,7 +7,6 @@
 with lib;
 let
   cfg = config.modules.ghostty;
-  colors = (import ../../common/theme.nix).colors;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   mock = pkgs.emptyDirectory // {
     meta = {
@@ -57,14 +56,7 @@ in
       package = if isDarwin then mock else pkgs.ghostty;
 
       settings = {
-        background = colors.bg;
-        foreground = colors.text;
-        cursor-color = colors.accent;
-        cursor-text = colors.bg;
-        selection-background = colors.overlay;
-        selection-foreground = colors.bright;
-
-        palette = imap0 (i: c: "${toString i}=${c}") (import ../../common/ansi.nix);
+        theme = "Gruvbox Dark";
 
         alpha-blending = "linear-corrected";
         background-opacity = cfg.backgroundOpacity;
