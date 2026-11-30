@@ -110,6 +110,7 @@ in
       "--keep-daily 14"
       "--keep-weekly 8"
       "--keep-monthly 12"
+      "--keep-tag milestone"
     ];
     backupPrepareCommand = lib.getExe (
       pkgs.writeShellApplication {
