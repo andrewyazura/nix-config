@@ -6,7 +6,7 @@ PanelWindow {
     id: bar
 
     required property ShellScreen modelData
-    readonly property bool panelOpen: panel.visible
+    readonly property bool overlayOpen: panel.visible || calendar.visible
 
     screen: modelData
     anchors {
@@ -34,7 +34,9 @@ PanelWindow {
     Island {
         anchors.horizontalCenter: parent.horizontalCenter
 
-        Clock {}
+        Clock {
+            onClicked: calendar.visible = !calendar.visible
+        }
 
         NowPlaying {}
     }
@@ -64,5 +66,18 @@ PanelWindow {
 
         screen: bar.screen
         offset: Theme.spacingBarTop + bar.implicitHeight + 8
+    }
+
+    Overlay {
+        id: calendar
+
+        screen: bar.screen
+        offset: Theme.spacingBarTop + bar.implicitHeight + 8
+        onVisibleChanged: if (visible)
+            month.offset = 0
+
+        Calendar {
+            id: month
+        }
     }
 }

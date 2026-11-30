@@ -3,7 +3,7 @@ import Quickshell
 
 ShellRoot {
     Osd {
-        suppressed: bars.instances.some(bar => bar.panelOpen)
+        suppressed: bars.instances.some(bar => bar.overlayOpen)
     }
 
     Screenshot {}
