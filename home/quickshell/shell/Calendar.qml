@@ -131,11 +131,14 @@ Rectangle {
             Label {
                 anchors.left: parent.left
                 anchors.leftMargin: 4
+                anchors.right: buttons.left
+                anchors.rightMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.text
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
-                text: Qt.formatDate(calendar.shown, calendar.shown.getFullYear() === calendar.today.getFullYear() ? "MMMM" : "MMMM yyyy")
+                text: Qt.formatDate(calendar.shown, calendar.shown.getFullYear() === calendar.today.getFullYear() ? "MMMM" : "MMM yyyy")
+                elide: Text.ElideRight
 
                 MouseArea {
                     anchors.fill: parent
@@ -144,8 +147,36 @@ Rectangle {
             }
 
             Row {
+                id: buttons
+
                 anchors.right: parent.right
                 spacing: 2
+
+                Rectangle {
+                    visible: calendar.offset !== 0
+                    width: jump.implicitWidth + 16
+                    height: 28
+                    radius: 8
+                    color: back.containsMouse ? Theme.raised : "transparent"
+
+                    Label {
+                        id: jump
+
+                        anchors.centerIn: parent
+                        color: back.containsMouse ? Theme.bright : Theme.accent
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
+                        text: "Today"
+                    }
+
+                    MouseArea {
+                        id: back
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: calendar.offset = 0
+                    }
+                }
 
                 Repeater {
                     model: [["chevron_left", -1], ["chevron_right", 1]]
