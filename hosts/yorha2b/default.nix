@@ -56,6 +56,7 @@
 
       hyprland = {
         enable = true;
+        wallpaper = "synthwave-city-sunset";
         output = [
           {
             output = "DP-1";

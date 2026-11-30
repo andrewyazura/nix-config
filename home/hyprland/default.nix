@@ -75,12 +75,12 @@ let
   lockCommand = "${getExe' pkgs.quickshell "qs"} -n -p ${lockShell}";
 
   wallpapers = {
-    starfield-noise = toString ./wallpapers/starfield-noise.jpg;
-    candle-circle-bonfire = toString ./wallpapers/candle-circle-bonfire.png;
-    synthwave-city-sunset = toString ./wallpapers/synthwave-city-sunset.jpg;
-    cyberpunk-skyline = toString ./wallpapers/cyberpunk-skyline.jpg;
-    earthrise-duo = toString ./wallpapers/earthrise-duo.png;
-    overwatch-yorha = toString ./wallpapers/overwatch-yorha.png;
+    starfield-noise = "${./wallpapers/starfield-noise.jpg}";
+    candle-circle-bonfire = "${./wallpapers/candle-circle-bonfire.png}";
+    synthwave-city-sunset = "${./wallpapers/synthwave-city-sunset.jpg}";
+    cyberpunk-skyline = "${./wallpapers/cyberpunk-skyline.jpg}";
+    earthrise-duo = "${./wallpapers/earthrise-duo.png}";
+    overwatch-yorha = "${./wallpapers/overwatch-yorha.png}";
     yorha-grid = toString (mkGrid "12x12");
   };
 in
@@ -121,7 +121,7 @@ in
 
     wallpaper = mkOption {
       type = enum (attrNames wallpapers);
-      default = "starfield-noise";
+      default = "yorha-grid";
       description = "Which wallpaper to display via hyprpaper.";
     };
   };
