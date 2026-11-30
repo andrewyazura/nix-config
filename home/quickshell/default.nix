@@ -10,6 +10,13 @@ let
 
   ipc = command: "${getExe' config.programs.quickshell.package "qs"} -c shell ipc call ${command}";
 
+  mkBind = bind: command: {
+    _args = [
+      bind
+      (generators.mkLuaInline "hl.dsp.exec_cmd('${command}')")
+    ];
+  };
+
   mkLockedBind = bind: command: {
     _args = [
       bind
@@ -28,9 +35,10 @@ let
     }
   '';
 
-  shell = pkgs.runCommand "quickshell-shell" { } ''
+  shell = pkgs.runCommand "quickshell-shell" { nativeBuildInputs = [ pkgs.qt6.qtshadertools ]; } ''
     cp -r ${./shell} $out
     chmod -R u+w $out
+    qsb --qt6 -o $out/crop.frag.qsb $out/crop.frag
     cp ${pkgs.callPackage ../theme/qml.nix { }} $out/Theme.qml
     cp ${settings} $out/Config.qml
   '';
@@ -68,7 +76,10 @@ in
       X-Restart-Triggers = [ "${shell}" ];
     };
 
-    wayland.windowManager.hyprland.settings.bind = optionals cfg.brightness.enable [
+    wayland.windowManager.hyprland.settings.bind = [
+      (mkBind "ALT + SHIFT + 4" (ipc "screenshot region"))
+    ]
+    ++ optionals cfg.brightness.enable [
       (mkLockedBind "XF86MonBrightnessUp" "${getExe pkgs.brightnessctl} set 5%+ && ${ipc "osd brightness"}")
       (mkLockedBind "XF86MonBrightnessDown" "${getExe pkgs.brightnessctl} set 5%- && ${ipc "osd brightness"}")
     ];

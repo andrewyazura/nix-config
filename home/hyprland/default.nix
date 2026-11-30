@@ -133,7 +133,6 @@ in
     home.packages = with pkgs; [
       grim
       playerctl
-      slurp
       wl-clipboard
     ];
 
