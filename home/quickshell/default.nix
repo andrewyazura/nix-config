@@ -35,6 +35,7 @@ let
         readonly property bool brightness: ${boolToString cfg.brightness.enable}
         readonly property string gh: "${getExe pkgs.gh}"
         readonly property string symbols: "${pkgs.material-symbols}/share/fonts/truetype/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
+        readonly property string quitApp: "${getExe (pkgs.callPackage ../hyprland/quit-app.nix { })}"
     }
   '';
 

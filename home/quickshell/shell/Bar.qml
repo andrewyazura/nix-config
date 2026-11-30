@@ -6,7 +6,7 @@ PanelWindow {
     id: bar
 
     required property ShellScreen modelData
-    readonly property bool overlayOpen: panel.visible || calendar.visible || song.visible
+    readonly property bool overlayOpen: panel.visible || calendar.visible || song.visible || trayMenu.visible
 
     screen: modelData
     anchors {
@@ -56,6 +56,12 @@ PanelWindow {
 
             Tray {
                 id: tray
+
+                onMenuRequested: (item, x) => {
+                    trayMenu.centerX = x + Theme.spacingEdge;
+                    menu.item = item;
+                    trayMenu.visible = true;
+                }
             }
         }
 
@@ -84,6 +90,20 @@ PanelWindow {
 
         Calendar {
             id: month
+        }
+    }
+
+    Overlay {
+        id: trayMenu
+
+        screen: bar.screen
+        offset: Theme.spacingBarTop + bar.implicitHeight + 8
+
+        TrayMenu {
+            id: menu
+
+            open: trayMenu.visible
+            onDone: trayMenu.visible = false
         }
     }
 

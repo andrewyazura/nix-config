@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
@@ -12,6 +11,8 @@ Row {
     readonly property PwNode source: Pipewire.defaultAudioSource
     readonly property bool muted: source?.audio?.muted ?? false
     readonly property bool empty: SystemTray.items.values.length === 0 && !muted
+
+    signal menuRequested(SystemTrayItem item, real x)
 
     anchors.verticalCenter: parent?.verticalCenter
     spacing: 9
@@ -45,10 +46,8 @@ Row {
                         item.modelData.activate();
                     } else if (event.button === Qt.MiddleButton) {
                         item.modelData.secondaryActivate();
-                    } else if (item.modelData.hasMenu) {
-                        const window = item.QsWindow.window;
-                        const point = item.mapToItem(window.contentItem, 0, item.height + 12);
-                        item.modelData.display(window, point.x, point.y);
+                    } else {
+                        tray.menuRequested(item.modelData, item.mapToItem(null, item.width / 2, 0).x);
                     }
                 }
                 onWheel: event => item.modelData.scroll(event.angleDelta.y, false)

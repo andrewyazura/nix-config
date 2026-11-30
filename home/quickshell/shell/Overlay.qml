@@ -7,6 +7,7 @@ PanelWindow {
 
     default property alias content: holder.data
     required property real offset
+    property real centerX: -1
 
     anchors {
         top: true
@@ -31,7 +32,7 @@ PanelWindow {
 
         anchors.top: parent.top
         anchors.topMargin: overlay.offset
-        anchors.horizontalCenter: parent.horizontalCenter
+        x: overlay.centerX < 0 ? (parent.width - width) / 2 : Math.max(Theme.spacingEdge, Math.min(parent.width - width - Theme.spacingEdge, overlay.centerX - width / 2))
         width: childrenRect.width
         height: childrenRect.height
         focus: true
