@@ -6,6 +6,8 @@ ShellRoot {
 
     Screenshot {}
 
+    Overview {}
+
     Variants {
         model: Quickshell.screens
 

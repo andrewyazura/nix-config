@@ -78,6 +78,7 @@ in
 
     wayland.windowManager.hyprland.settings.bind = [
       (mkBind "ALT + SHIFT + 4" (ipc "screenshot region"))
+      (mkBind "SUPER + TAB" (ipc "overview toggle"))
     ]
     ++ optionals cfg.brightness.enable [
       (mkLockedBind "XF86MonBrightnessUp" "${getExe pkgs.brightnessctl} set 5%+ && ${ipc "osd brightness"}")
