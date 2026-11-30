@@ -59,6 +59,8 @@ PanelWindow {
             sourceComponent: Battery {}
         }
 
+        GitHub {}
+
         Power {}
     }
 }
