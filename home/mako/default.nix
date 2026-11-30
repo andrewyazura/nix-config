@@ -41,6 +41,8 @@ in
 
         "urgency=low".text-color = colors.subtle;
 
+        "mode=do-not-disturb".invisible = 1;
+
         "urgency=critical" = {
           border-color = colors.red;
           default-timeout = 0;

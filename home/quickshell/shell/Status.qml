@@ -7,6 +7,9 @@ Rectangle {
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property bool muted: sink?.audio?.muted ?? false
     readonly property int percent: Math.round((sink?.audio?.volume ?? 0) * 100)
+    property bool open: false
+
+    signal clicked
 
     implicitWidth: row.implicitWidth + 28
     implicitHeight: 34
@@ -57,12 +60,13 @@ Rectangle {
         Icon {
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.muted
-            text: "expand_more"
+            text: status.open ? "expand_less" : "expand_more"
         }
     }
 
     MouseArea {
         anchors.fill: parent
+        onClicked: status.clicked()
         onWheel: event => {
             if (!status.sink?.audio)
                 return;

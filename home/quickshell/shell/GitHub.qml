@@ -1,15 +1,15 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import Quickshell.Io
 
-Module {
+Rectangle {
     id: github
 
     property var weeks: []
-    property int total: 0
     property string error: ""
+    readonly property var shown: weeks.slice(-26)
+    readonly property int total: shown.reduce((sum, week) => sum + week.contributionDays.reduce((days, day) => days + day.contributionCount, 0), 0)
     readonly property var levels: ({
             NONE: 0.12,
             FIRST_QUARTILE: 0.35,
@@ -17,14 +17,11 @@ Module {
             THIRD_QUARTILE: 0.78,
             FOURTH_QUARTILE: 1
         })
+    readonly property string mark: "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
 
-    onClicked: popup.visible = !popup.visible
-
-    Icon {
-        anchors.verticalCenter: parent.verticalCenter
-        color: Theme.subtle
-        text: "󰊤"
-    }
+    implicitHeight: content.implicitHeight + 24
+    radius: 12
+    color: Theme.sunken
 
     Timer {
         interval: 15 * 60 * 1000
@@ -37,15 +34,13 @@ Module {
     Process {
         id: query
 
-        command: [Config.gh, "api", "graphql", "-f", "query=query { viewer { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }"]
+        command: [Config.gh, "api", "graphql", "-f", "query=query { viewer { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } } } } }"]
         stdout: StdioCollector {
             onStreamFinished: {
                 if (text.trim() === "")
                     return;
                 try {
-                    const calendar = JSON.parse(text).data.viewer.contributionsCollection.contributionCalendar;
-                    github.weeks = calendar.weeks;
-                    github.total = calendar.totalContributions;
+                    github.weeks = JSON.parse(text).data.viewer.contributionsCollection.contributionCalendar.weeks;
                     github.error = "";
                 } catch (error) {
                     github.error = `${error}`;
@@ -58,101 +53,83 @@ Module {
         }
     }
 
-    PopupWindow {
-        id: popup
+    Column {
+        id: content
 
-        anchor.item: github
-        anchor.edges: Edges.Bottom | Edges.Right
-        anchor.gravity: Edges.Bottom | Edges.Left
-        anchor.margins.bottom: -4
-        anchor.adjustment: PopupAdjustment.Slide
-        grabFocus: true
-        implicitWidth: frame.implicitWidth
-        implicitHeight: frame.implicitHeight
-        color: "transparent"
+        x: 12
+        y: 12
+        width: parent.width - 24
+        spacing: 8
 
-        Rectangle {
-            id: frame
+        Row {
+            spacing: 8
 
-            implicitWidth: content.implicitWidth + 2 * Theme.spacingPadding
-            implicitHeight: content.implicitHeight + 2 * Theme.spacingPadding
-            color: Theme.bg
-            radius: Theme.radiusPopup
-            border.width: Theme.borderPanel
-            border.color: Theme.overlay
+            Image {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 16
+                height: 16
+                sourceSize: Qt.size(32, 32)
+                source: `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="${Theme.text}" d="${github.mark}"/></svg>`)}`
+            }
 
-            Column {
-                id: content
+            Label {
+                id: count
 
-                anchors.centerIn: parent
-                spacing: 8
+                anchors.verticalCenter: parent.verticalCenter
+                visible: github.shown.length > 0
+                color: Theme.bright
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
+                text: github.total.toLocaleString(Qt.locale(), "f", 0)
+            }
 
-                Label {
-                    color: Theme.text
-                    text: github.weeks.length > 0 ? `${github.total.toLocaleString(Qt.locale(), "f", 0)} contributions in the last year` : (github.error || "Loading contributions")
-                }
+            Label {
+                anchors.baseline: count.baseline
+                font.pixelSize: 13
+                text: github.shown.length > 0 ? "contributions in the last 26 weeks" : (github.error || "Loading contributions")
+            }
+        }
 
-                Item {
-                    implicitWidth: github.weeks.length * 14 - 3
-                    implicitHeight: 14
+        Item {
+            visible: github.shown.length > 0
+            implicitWidth: github.shown.length * 12 - 3
+            implicitHeight: 7 * 12 - 3
 
-                    Repeater {
-                        model: github.weeks
-
-                        Label {
-                            required property var modelData
-                            required property int index
-
-                            readonly property date first: new Date(modelData.contributionDays[0].date)
-
-                            x: index * 14
-                            visible: index > 0 && first.getUTCDate() <= 7
-                            color: Theme.subtle
-                            font.pixelSize: 11
-                            text: Qt.locale().monthName(first.getUTCMonth(), Locale.ShortFormat)
-                        }
-                    }
-                }
+            Repeater {
+                model: github.shown
 
                 Item {
-                    implicitWidth: github.weeks.length * 14 - 3
-                    implicitHeight: 7 * 14 - 3
+                    id: week
+
+                    required property var modelData
+                    required property int index
+
+                    x: index * 12
 
                     Repeater {
-                        model: github.weeks
+                        model: week.modelData.contributionDays
 
-                        Item {
-                            id: week
-
+                        Rectangle {
                             required property var modelData
-                            required property int index
 
-                            x: index * 14
-
-                            Repeater {
-                                model: week.modelData.contributionDays
-
-                                Rectangle {
-                                    required property var modelData
-
-                                    y: new Date(modelData.date).getUTCDay() * 14
-                                    width: 11
-                                    height: 11
-                                    radius: 2
-                                    color: Qt.tint(Theme.bg, Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, github.levels[modelData.contributionLevel] ?? 0))
-                                }
-                            }
+                            y: new Date(modelData.date).getUTCDay() * 12
+                            width: 9
+                            height: 9
+                            radius: 2
+                            color: Qt.tint(Theme.bg, Qt.alpha(Theme.accent, github.levels[modelData.contributionLevel] ?? 0))
                         }
                     }
-                }
-
-                Label {
-                    visible: github.weeks.length > 0 && github.error !== ""
-                    color: Theme.red
-                    font.pixelSize: 11
-                    text: github.error
                 }
             }
+        }
+
+        Label {
+            visible: github.shown.length > 0 && github.error !== ""
+            width: parent.width
+            elide: Text.ElideRight
+            color: Theme.red
+            font.pixelSize: 11
+            text: github.error
         }
     }
 }

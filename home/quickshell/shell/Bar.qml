@@ -50,6 +50,18 @@ PanelWindow {
             }
         }
 
-        Status {}
+        Status {
+            id: status
+
+            open: panel.visible
+            onClicked: panel.visible = !panel.visible
+        }
+    }
+
+    Panel {
+        id: panel
+
+        screen: bar.screen
+        offset: Theme.spacingBarTop + bar.implicitHeight + 8
     }
 }
