@@ -98,6 +98,6 @@ in
       earlySetup = true;
     };
 
-    security.pam.services.hyprlock = { };
+    security.pam.services.quickshell-lock = { };
   };
 }

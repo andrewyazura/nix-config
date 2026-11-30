@@ -10,7 +10,6 @@ let
   cfg = config.modules.hyprland;
   palette = import ../../common/colors.nix;
 
-  rgb = c: "rgb(${removePrefix "#" c})";
   argb = c: "0xFF${removePrefix "#" c}";
   unbrighten =
     coeff: c:
@@ -27,7 +26,7 @@ let
   system = pkgs.stdenv.hostPlatform.system;
   hyprlandPkgs = inputs.hyprland.packages.${system};
 
-  binds = import ./binds.nix { inherit lib; };
+  binds = import ./binds.nix { inherit lib lockCommand; };
 
   mkGrid =
     size:
@@ -53,10 +52,27 @@ let
     height = 45 + rows * (2 * fontSize + 4) + (rows - 1) * 2;
   };
 
-  lockDate = pkgs.writeShellScript "hyprlock-date" ''
-    date=$(${pkgs.coreutils}/bin/date +'%A %d %B')
-    echo "<span letter_spacing='6144'>''${date^^}</span>"
+  lockTheme = pkgs.writeText "Theme.qml" ''
+    pragma Singleton
+    import QtQuick
+    import Quickshell
+
+    Singleton {
+    ${concatStrings (
+      mapAttrsToList (name: value: "    readonly property color ${name}: \"${value}\"\n") palette
+    )}
+        readonly property string wallpaper: "file://${wallpapers.starfield-noise}"
+    }
   '';
+
+  lockShell = pkgs.runCommand "quickshell-lock" { nativeBuildInputs = [ pkgs.qt6.qtshadertools ]; } ''
+    cp -r ${./lock} $out
+    chmod -R u+w $out
+    cp ${lockTheme} $out/Theme.qml
+    qsb --qt6 -o $out/glitch.frag.qsb $out/glitch.frag
+  '';
+
+  lockCommand = "${getExe' pkgs.quickshell "qs"} -n -p ${lockShell}";
 
   wallpapers = {
     starfield-noise = toString ./wallpapers/starfield-noise.jpg;
@@ -344,7 +360,7 @@ in
         enable = true;
         settings = {
           general = {
-            lock_cmd = "pidof hyprlock || hyprlock";
+            lock_cmd = lockCommand;
             before_sleep_cmd = "loginctl lock-session";
             after_sleep_cmd = ''hyprctl dispatch "hl.dsp.dpms('on')"'';
           };
@@ -366,81 +382,6 @@ in
     };
 
     programs = {
-      hyprlock = {
-        enable = true;
-        settings = {
-          general = {
-            hide_cursor = false;
-            ignore_empty_input = true;
-          };
-
-          background = [
-            {
-              color = rgb palette.bg;
-              path = wallpapers.starfield-noise;
-            }
-          ];
-
-          input-field = [
-            {
-              size = "380, 50";
-              position = "0, -110";
-              halign = "center";
-              valign = "center";
-              rounding = -1;
-              outline_thickness = 1;
-              outer_color = rgb palette.overlay;
-              inner_color = rgb palette.bg;
-              font_color = rgb palette.text;
-              font_family = "Noto Sans CJK JP, JetBrainsMono Nerd Font";
-              check_color = rgb palette.accentAlt;
-              fail_color = rgb palette.red;
-              placeholder_text = "<span foreground='##${removePrefix "#" palette.accent}'>󰌾</span>  <span foreground='##${removePrefix "#" palette.subtle}'>password</span>";
-              fail_text = "󰀦  $FAIL";
-              fade_on_empty = false;
-            }
-          ];
-
-          label = [
-            {
-              text = "$TIME";
-              color = rgb palette.bright;
-              font_family = "Noto Sans CJK JP Thin";
-              font_size = 120;
-              position = "0, 110";
-              halign = "center";
-              valign = "center";
-            }
-            {
-              text = "cmd[update:60000] ${lockDate}";
-              color = rgb palette.text;
-              font_family = "Noto Sans CJK JP";
-              font_size = 18;
-              shadow_passes = 3;
-              shadow_size = 6;
-              shadow_color = rgb palette.bg;
-              shadow_boost = 1.5;
-              position = "0, 0";
-              halign = "center";
-              valign = "center";
-            }
-            {
-              text = "$USER";
-              color = rgb palette.text;
-              font_family = "Noto Sans CJK JP";
-              font_size = 16;
-              shadow_passes = 3;
-              shadow_size = 6;
-              shadow_color = rgb palette.bg;
-              shadow_boost = 1.5;
-              position = "0, -48";
-              halign = "center";
-              valign = "center";
-            }
-          ];
-        };
-      };
-
       waybar.systemd.targets = [ "hyprland-session.target" ];
     };
 

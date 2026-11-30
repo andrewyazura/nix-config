@@ -1,4 +1,4 @@
-{ lib }:
+{ lib, lockCommand }:
 let
   mkLua = lib.generators.mkLuaInline;
   mkBind = bind: command: {
@@ -69,7 +69,7 @@ in
   bind = [
     (mkBind "SUPER + RETURN" "hl.dsp.exec_cmd('ghostty')")
     (mkBind "ALT + SPACE" "hl.dsp.exec_cmd('hyprlauncher')")
-    (mkBind "CTRL + ALT + Q" "hl.dsp.exec_cmd('hyprlock')")
+    (mkBind "CTRL + ALT + Q" "hl.dsp.exec_cmd('${lockCommand}')")
 
     (mkBind "ALT + Q" "hl.dsp.window.close()")
 
