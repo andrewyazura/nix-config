@@ -109,67 +109,58 @@ Scope {
 
         PanelWindow {
             screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
-            anchors.bottom: true
-            margins.bottom: 80
+            anchors.top: true
+            margins.top: Theme.spacingBarTop + 34 + 8
             exclusionMode: ExclusionMode.Ignore
-            implicitWidth: 300
-            implicitHeight: 48
+            implicitWidth: island.implicitWidth
+            implicitHeight: island.implicitHeight
             color: "transparent"
             mask: Region {}
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "quickshell:osd"
 
-            Rectangle {
-                anchors.fill: parent
-                color: Theme.bg
-                radius: Theme.radiusPopup
-                border.width: Theme.borderPanel
-                border.color: Theme.overlay
+            Island {
+                id: island
 
-                Row {
-                    anchors.centerIn: parent
-                    spacing: 12
+                Icon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    filled: true
+                    text: osd.icon
+                }
 
-                    Icon {
-                        anchors.verticalCenter: parent.verticalCenter
-                        font.pixelSize: 20
-                        text: osd.icon
-                    }
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: osd.level >= 0
+                    width: 180
+                    height: 8
+                    radius: 4
+                    color: Theme.overlay
 
                     Rectangle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: osd.level >= 0
-                        width: 180
-                        height: 6
-                        radius: 3
-                        color: Theme.overlay
+                        width: parent.width * Math.min(1, Math.max(0, osd.level))
+                        height: parent.height
+                        radius: parent.radius
+                        gradient: Gradient {
+                            orientation: Gradient.Horizontal
 
-                        Rectangle {
-                            width: parent.width * Math.min(1, Math.max(0, osd.level))
-                            height: parent.height
-                            radius: parent.radius
-                            gradient: Gradient {
-                                orientation: Gradient.Horizontal
-
-                                GradientStop {
-                                    position: 0
-                                    color: Theme.accent
-                                }
-                                GradientStop {
-                                    position: 1
-                                    color: Theme.accentAlt
-                                }
+                            GradientStop {
+                                position: 0
+                                color: Theme.accent
+                            }
+                            GradientStop {
+                                position: 1
+                                color: Theme.accentAlt
                             }
                         }
                     }
+                }
 
-                    Label {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: osd.level >= 0 ? 52 : implicitWidth
-                        horizontalAlignment: osd.level >= 0 ? Text.AlignRight : Text.AlignLeft
-                        color: Theme.text
-                        text: osd.label
-                    }
+                Label {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: osd.level >= 0 ? 52 : implicitWidth
+                    horizontalAlignment: osd.level >= 0 ? Text.AlignRight : Text.AlignLeft
+                    color: Theme.text
+                    text: osd.label
                 }
             }
         }
