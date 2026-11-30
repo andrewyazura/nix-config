@@ -11,6 +11,39 @@ Scope {
     id: overview
 
     property bool active: false
+    property string pending: ""
+    property int closing: 0
+
+    function choose(address: string): void {
+        pending = address;
+        closing = Quickshell.screens.length;
+        active = false;
+        fallback.restart();
+    }
+
+    function focusPending(): void {
+        if (pending === "")
+            return;
+        Hyprland.dispatch(`hl.dsp.focus({ window = "address:${pending}" })`);
+        pending = "";
+        fallback.stop();
+    }
+
+    Timer {
+        id: fallback
+
+        interval: 300
+        onTriggered: overview.focusPending()
+    }
+
+    Connections {
+        target: Hyprland
+
+        function onRawEvent(event: HyprlandEvent): void {
+            if (event.name === "closelayer" && event.data === "quickshell:overview" && --overview.closing <= 0)
+                overview.focusPending();
+        }
+    }
 
     IpcHandler {
         target: "overview"
@@ -102,7 +135,7 @@ Scope {
 
                                 Thumbnail {
                                     factor: panel.factor
-                                    onChosen: overview.active = false
+                                    onChosen: address => overview.choose(address)
                                 }
                             }
                         }
@@ -120,7 +153,7 @@ Scope {
         readonly property var window: modelData.lastIpcObject
         readonly property DesktopEntry entry: DesktopEntries.heuristicLookup(window.class)
 
-        signal chosen
+        signal chosen(string address)
 
         width: window.size[0] * factor
         height: window.size[1] * factor
@@ -163,10 +196,7 @@ Scope {
 
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: {
-                Hyprland.dispatch(`hl.dsp.focus({ window = "address:${thumbnail.window.address}" })`);
-                thumbnail.chosen();
-            }
+            onClicked: thumbnail.chosen(thumbnail.window.address)
         }
     }
 }
