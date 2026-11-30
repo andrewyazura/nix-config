@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./restic-copy.nix
     ../../users/andrew/system
     ../../users/andrew/system/yorha2b
 
