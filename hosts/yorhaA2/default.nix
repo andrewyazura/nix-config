@@ -80,7 +80,6 @@ in
   system = {
     stateVersion = 6;
     primaryUser = username;
-    defaults.smb.NetBIOSName = hostname;
 
     keyboard = {
       enableKeyMapping = true;
