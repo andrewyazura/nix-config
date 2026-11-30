@@ -22,45 +22,34 @@ PanelWindow {
     color: "transparent"
     WlrLayershell.namespace: "quickshell:bar"
 
-    Rectangle {
-        anchors.fill: parent
-        color: Theme.bg
-        radius: Theme.radiusBar
-        border.width: Theme.borderPanel
-        border.color: Theme.overlay
-    }
-
-    Workspaces {
+    Island {
         anchors.left: parent.left
-        anchors.leftMargin: Theme.borderPanel + 10
-        anchors.verticalCenter: parent.verticalCenter
-        screen: bar.screen
+
+        Workspaces {
+            screen: bar.screen
+        }
     }
 
-    Clock {
-        anchors.centerIn: parent
+    Island {
+        anchors.horizontalCenter: parent.horizontalCenter
+
+        Clock {}
+
+        NowPlaying {}
     }
 
     Row {
         anchors.right: parent.right
-        anchors.rightMargin: Theme.borderPanel + 6
-        anchors.verticalCenter: parent.verticalCenter
+        spacing: 8
 
-        Language {}
+        Island {
+            visible: !tray.empty
 
-        Network {}
-
-        Microphone {}
-
-        Volume {}
-
-        Loader {
-            active: Config.battery
-            sourceComponent: Battery {}
+            Tray {
+                id: tray
+            }
         }
 
-        GitHub {}
-
-        Power {}
+        Status {}
     }
 }

@@ -29,12 +29,12 @@ Scope {
     function showVolume(): void {
         const audio = sink.audio;
         const percent = Math.round(audio.volume * 100);
-        show(audio.muted ? "󰖁" : "󰕾", audio.muted ? "MUTED" : `${percent}%`, audio.volume);
+        show(audio.muted ? "volume_off" : "volume_up", audio.muted ? "MUTED" : `${percent}%`, audio.volume);
     }
 
     function showMicrophone(): void {
         const muted = source.audio.muted;
-        show(muted ? "󰍭" : "󰍬", muted ? "Microphone off" : "Microphone on", -1);
+        show(muted ? "mic_off" : "mic", muted ? "Microphone off" : "Microphone on", -1);
     }
 
     onSinkChanged: arm.restart()
@@ -99,7 +99,7 @@ Scope {
             onStreamFinished: {
                 const percent = parseInt(text.trim().split(",")[3]);
                 if (!isNaN(percent))
-                    osd.show("󰃠", `${percent}%`, percent / 100);
+                    osd.show("light_mode", `${percent}%`, percent / 100);
             }
         }
     }

@@ -25,7 +25,6 @@
   fonts = {
     sans = "Noto Sans CJK JP";
     mono = "JetBrainsMono Nerd Font";
-    icons = "JetBrainsMono Nerd Font Propo";
     size = {
       gtk = 11;
       notification = 11;

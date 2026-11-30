@@ -1,8 +1,11 @@
+pragma Singleton
+
 import QtQuick
+import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 
-Module {
+Singleton {
     id: language
 
     property string layout: ""
@@ -13,18 +16,6 @@ Module {
         if (name.startsWith("Ukrainian"))
             return "UA";
         return name.slice(0, 2).toUpperCase();
-    }
-
-    Icon {
-        anchors.baseline: code.baseline
-        text: "󰌌"
-    }
-
-    Label {
-        id: code
-
-        anchors.verticalCenter: parent.verticalCenter
-        text: language.layout
     }
 
     Process {

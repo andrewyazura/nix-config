@@ -1,10 +1,12 @@
+pragma Singleton
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import Quickshell.Networking
 
-Module {
+Singleton {
     id: network
 
     property string defaultRoute: ""
@@ -36,55 +38,15 @@ Module {
         return `${value.toFixed(1)}${units[scale]}B/s`;
     }
 
-    margin: connected ? 0 : 3
+    function refreshAddress(): void {
+        addressQuery.running = true;
+    }
+
     onIfaceChanged: {
         lastBytes = -1;
         rate = 0;
     }
     onConnectedChanged: addressQuery.running = true
-    onHoveredChanged: if (hovered)
-        addressQuery.running = true
-
-    Rectangle {
-        parent: network
-        z: -1
-        anchors.fill: parent
-        anchors.margins: 6
-        anchors.leftMargin: 3
-        anchors.rightMargin: 3
-        visible: !network.connected
-        radius: Theme.radiusBadge
-        color: Theme.red
-    }
-
-    Icon {
-        anchors.verticalCenter: parent.verticalCenter
-        color: network.connected ? Theme.accent : Theme.bg
-        text: !network.connected ? "󰤭" : network.wifi ? "󰖩" : "󰈀"
-    }
-
-    Label {
-        anchors.verticalCenter: parent.verticalCenter
-        visible: text !== ""
-        color: network.connected ? Theme.subtle : Theme.bg
-        text: !network.connected ? "NOT CONNECTED" : network.essid
-    }
-
-    Tooltip {
-        target: network
-        active: network.hovered && network.connected
-
-        Repeater {
-            model: [network.essid, network.address, `${network.format(network.rate)} down`].filter(line => line !== "")
-
-            Label {
-                required property string modelData
-
-                color: Theme.text
-                text: modelData
-            }
-        }
-    }
 
     Timer {
         interval: 2000

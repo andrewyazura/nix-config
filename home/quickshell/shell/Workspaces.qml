@@ -9,43 +9,72 @@ Row {
 
     required property ShellScreen screen
     readonly property HyprlandMonitor monitor: Hyprland.monitorFor(screen)
+    readonly property var symbols: ({
+            "com.mitchellh.ghostty": "terminal",
+            "google-chrome": "globe",
+            "org.telegram.desktop": "send",
+            "vesktop": "forum",
+            "steam": "sports_esports",
+            "anki": "cards",
+            "antigravity": "code"
+        })
+
+    spacing: 4
+
+    Component.onCompleted: Hyprland.refreshToplevels()
+
+    Timer {
+        id: refresh
+
+        interval: 100
+        onTriggered: Hyprland.refreshToplevels()
+    }
+
+    Connections {
+        target: Hyprland
+
+        function onRawEvent(event: HyprlandEvent): void {
+            if (["openwindow", "closewindow", "movewindow"].includes(event.name))
+                refresh.restart();
+        }
+    }
 
     Repeater {
         model: ScriptModel {
             values: Hyprland.workspaces.values.filter(w => w.id > 0 && w.monitor === workspaces.monitor).sort((a, b) => a.id - b.id)
         }
 
-        Item {
+        Rectangle {
             id: slot
 
             required property HyprlandWorkspace modelData
+            readonly property var windows: modelData.toplevels.values.filter(t => {
+                const w = t.lastIpcObject;
+                return w?.mapped !== false && !w?.hidden;
+            }).sort((a, b) => (a.lastIpcObject?.at?.[0] ?? 0) - (b.lastIpcObject?.at?.[0] ?? 0))
 
-            implicitWidth: dot.width + 8
-            implicitHeight: 32
+            anchors.verticalCenter: parent?.verticalCenter
+            implicitWidth: icons.implicitWidth + 14
+            implicitHeight: 24
+            radius: 8
+            color: modelData.active ? Theme.raised : "transparent"
 
-            Rectangle {
-                id: dot
+            Row {
+                id: icons
 
                 anchors.centerIn: parent
-                width: slot.modelData.active ? 24 : 8
-                height: 8
-                radius: 4
-                color: slot.modelData.urgent ? Theme.red : mouse.containsMouse ? Theme.subtle : Theme.muted
-                gradient: slot.modelData.active && !slot.modelData.urgent ? active : null
-            }
+                spacing: 3
 
-            Gradient {
-                id: active
+                Repeater {
+                    model: slot.windows.length > 0 ? slot.windows.map(t => workspaces.symbols[t.lastIpcObject?.class ?? t.wayland?.appId] ?? "web_asset") : ["crop_square"]
 
-                orientation: Gradient.Horizontal
+                    Icon {
+                        required property string modelData
 
-                GradientStop {
-                    position: 0
-                    color: Theme.accent
-                }
-                GradientStop {
-                    position: 1
-                    color: Theme.accentAlt
+                        color: slot.modelData.urgent ? Theme.red : slot.modelData.active ? Theme.accent : mouse.containsMouse ? Theme.text : Theme.subtle
+                        font.pixelSize: 16
+                        text: modelData
+                    }
                 }
             }
 
