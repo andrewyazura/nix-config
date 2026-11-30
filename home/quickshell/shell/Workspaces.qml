@@ -10,13 +10,20 @@ Row {
     required property ShellScreen screen
     readonly property HyprlandMonitor monitor: Hyprland.monitorFor(screen)
     readonly property var symbols: ({
+            "Spotify": "music_note",
+            "anki": "cards_stack",
+            "antigravity": "robot",
+            "com.anthropic.Claude": "robot",
             "com.mitchellh.ghostty": "terminal",
+            "cs2": "sports_esports",
             "google-chrome": "globe",
-            "org.telegram.desktop": "send",
-            "vesktop": "forum",
+            "org.prismlauncher.PrismLauncher": "sports_esports",
+            "org.qbittorrent.qBittorrent": "skull",
+            "org.telegram.desktop": "chat",
+            "signal": "chat",
+            "spotifast": "music_note",
             "steam": "sports_esports",
-            "anki": "cards",
-            "antigravity": "code"
+            "vesktop": "forum"
         })
 
     spacing: 4
