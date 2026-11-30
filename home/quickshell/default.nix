@@ -8,6 +8,16 @@ with lib;
 let
   cfg = config.modules.quickshell;
 
+  ipc = command: "${getExe' config.programs.quickshell.package "qs"} -c shell ipc call ${command}";
+
+  mkLockedBind = bind: command: {
+    _args = [
+      bind
+      (generators.mkLuaInline "hl.dsp.exec_cmd('${command}')")
+      { locked = true; }
+    ];
+  };
+
   settings = pkgs.writeText "Config.qml" ''
     pragma Singleton
     import Quickshell
@@ -36,10 +46,12 @@ in
     };
 
     battery.enable = mkEnableOption "battery module";
+
+    brightness.enable = mkEnableOption "backlight keys with a brightness popup";
   };
 
   config = mkIf cfg.enable {
-    home.packages = [ pkgs.pwvucontrol ];
+    home.packages = [ pkgs.pwvucontrol ] ++ optional cfg.brightness.enable pkgs.brightnessctl;
 
     programs.quickshell = {
       enable = true;
@@ -55,5 +67,10 @@ in
       PartOf = [ "hyprland-session.target" ];
       X-Restart-Triggers = [ "${shell}" ];
     };
+
+    wayland.windowManager.hyprland.settings.bind = optionals cfg.brightness.enable [
+      (mkLockedBind "XF86MonBrightnessUp" "${getExe pkgs.brightnessctl} set 5%+ && ${ipc "osd brightness"}")
+      (mkLockedBind "XF86MonBrightnessDown" "${getExe pkgs.brightnessctl} set 5%- && ${ipc "osd brightness"}")
+    ];
   };
 }

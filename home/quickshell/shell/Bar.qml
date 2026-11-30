@@ -50,6 +50,8 @@ PanelWindow {
 
         Network {}
 
+        Microphone {}
+
         Volume {}
 
         Loader {
