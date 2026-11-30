@@ -2,13 +2,17 @@ import QtQuick
 import Quickshell
 
 ShellRoot {
-    Osd {}
+    Osd {
+        suppressed: bars.instances.some(bar => bar.panelOpen)
+    }
 
     Screenshot {}
 
     Overview {}
 
     Variants {
+        id: bars
+
         model: Quickshell.screens
 
         Bar {}

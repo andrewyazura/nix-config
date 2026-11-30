@@ -6,6 +6,7 @@ PanelWindow {
     id: bar
 
     required property ShellScreen modelData
+    readonly property bool panelOpen: panel.visible
 
     screen: modelData
     anchors {

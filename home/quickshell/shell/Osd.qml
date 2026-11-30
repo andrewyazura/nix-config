@@ -17,8 +17,11 @@ Scope {
     property string icon: ""
     property string label: ""
     property real level: -1
+    property bool suppressed: false
 
     function show(icon: string, label: string, level: real): void {
+        if (suppressed)
+            return;
         osd.icon = icon;
         osd.label = label;
         osd.level = level;
@@ -105,7 +108,7 @@ Scope {
     }
 
     LazyLoader {
-        active: osd.shown
+        active: osd.shown && !osd.suppressed
 
         PanelWindow {
             screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
