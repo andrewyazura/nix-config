@@ -10,7 +10,9 @@ Rectangle {
     required property MprisPlayer player
     property bool active: false
     property real seeking: -1
-    readonly property real length: player?.length ?? 0
+    readonly property bool live: (player?.length ?? 0) >= 9223372036854
+    readonly property real length: live ? 0 : player?.length ?? 0
+    readonly property bool seekable: (player?.canSeek ?? false) && length > 0
     readonly property real fraction: seeking >= 0 ? seeking : length > 0 ? Math.min(1, (player?.position ?? 0) / length) : 0
 
     function time(seconds: real): string {
@@ -165,7 +167,7 @@ Rectangle {
 
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: card.player?.canSeek ?? false
+                    visible: card.seekable
                     x: parent.width * card.fraction - width / 2
                     width: 12
                     height: 12
@@ -180,7 +182,7 @@ Rectangle {
 
                     anchors.fill: parent
                     anchors.margins: -6
-                    enabled: card.player?.canSeek ?? false
+                    enabled: card.seekable
                     onPressed: event => move(event.x)
                     onPositionChanged: event => move(event.x)
                     onReleased: {
@@ -193,21 +195,21 @@ Rectangle {
             Item {
                 width: parent.width
                 height: elapsed.implicitHeight
-                visible: card.length > 0
+                visible: card.length > 0 || card.live
 
                 Label {
                     id: elapsed
 
                     color: Theme.muted
                     font.pixelSize: 11
-                    text: card.time(card.fraction * card.length)
+                    text: card.time(card.live ? card.player.position : card.fraction * card.length)
                 }
 
                 Label {
                     anchors.right: parent.right
-                    color: Theme.muted
+                    color: card.live ? Theme.red : Theme.muted
                     font.pixelSize: 11
-                    text: card.time(card.length)
+                    text: card.live ? "LIVE" : card.time(card.length)
                 }
             }
         }
