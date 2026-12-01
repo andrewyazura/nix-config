@@ -109,7 +109,6 @@ let
           BASH_DEFAULT_TIMEOUT_MS = 300000; # Raised for long-running Nix builds and evaluations
           BASH_MAX_TIMEOUT_MS = 600000;
           CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR = 1;
-          CLAUDE_CODE_EFFORT_LEVEL = "xhigh";
           CLAUDE_CODE_SHELL = "${pkgs.bash}/bin/bash";
           DISABLE_ERROR_REPORTING = 1;
           MCP_TIMEOUT = 30000;

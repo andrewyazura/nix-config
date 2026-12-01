@@ -23,7 +23,7 @@ Row {
             "signal": "chat",
             "spotifast": "music_note",
             "steam": "sports_esports",
-            "vesktop": "forum"
+            "vesktop": "headset_mic"
         })
 
     spacing: 4
