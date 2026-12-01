@@ -32,14 +32,6 @@ let
     quitApp = getExe (pkgs.callPackage ./quit-app.nix { });
   };
 
-  mkGrid =
-    size:
-    pkgs.runCommand "yorha-grid-${size}.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
-      magick -size 12x12 xc:'${palette.surface}' -fill '${palette.bg}' \
-        -draw 'rectangle 1,1 11,11' -write mpr:cell +delete \
-        -size ${size} tile:mpr:cell $out
-    '';
-
   gutter = theme.spacing.gutter;
 
   focusGradient = {
@@ -61,21 +53,11 @@ let
     chmod -R u+w $out
     cp ${pkgs.callPackage ../theme/qml.nix { }} $out/Theme.qml
     substituteInPlace $out/LockSurface.qml \
-      --replace-fail '@wallpaper@' 'file://${wallpapers.starfield-noise}'
+      --replace-fail '@wallpaper@' 'file://${./wallpapers/starfield-noise.jpg}'
     qsb --qt6 -o $out/glitch.frag.qsb $out/glitch.frag
   '';
 
   lockCommand = "${getExe' pkgs.quickshell "qs"} -n -p ${lockShell}";
-
-  wallpapers = {
-    starfield-noise = "${./wallpapers/starfield-noise.jpg}";
-    candle-circle-bonfire = "${./wallpapers/candle-circle-bonfire.png}";
-    synthwave-city-sunset = "${./wallpapers/synthwave-city-sunset.jpg}";
-    cyberpunk-skyline = "${./wallpapers/cyberpunk-skyline.jpg}";
-    earthrise-duo = "${./wallpapers/earthrise-duo.png}";
-    overwatch-yorha = "${./wallpapers/overwatch-yorha.png}";
-    yorha-grid = toString (mkGrid "12x12");
-  };
 in
 {
   options.modules.hyprland = with types; {
@@ -111,28 +93,9 @@ in
         };
       });
     };
-
-    wallpaper = mkOption {
-      type = enum (attrNames wallpapers);
-      default = "yorha-grid";
-      description = "Which wallpaper to display via hyprpaper.";
-    };
   };
 
   config = mkIf cfg.enable {
-    services.hyprpaper = {
-      enable = true;
-      settings = {
-        splash = false;
-        preload = attrValues wallpapers;
-        wallpaper = map (o: {
-          monitor = o.output;
-          path = wallpapers.${cfg.wallpaper};
-          fit_mode = if cfg.wallpaper == "yorha-grid" then "tile" else "fill";
-        }) cfg.output;
-      };
-    };
-
     home.packages = with pkgs; [
       grim
       playerctl

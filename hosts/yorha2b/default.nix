@@ -53,11 +53,11 @@
       quickshell = {
         enable = true;
         networkInterface = "wlp4s0";
+        wallpaper = "candle-circle-bonfire";
       };
 
       hyprland = {
         enable = true;
-        wallpaper = "candle-circle-bonfire";
         output = [
           {
             output = "DP-1";

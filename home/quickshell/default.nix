@@ -7,6 +7,25 @@
 with lib;
 let
   cfg = config.modules.quickshell;
+  palette = (import ../../common/theme.nix).colors;
+
+  mkGrid =
+    size:
+    pkgs.runCommand "yorha-grid-${size}.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
+      magick -size 12x12 xc:'${palette.surface}' -fill '${palette.bg}' \
+        -draw 'rectangle 1,1 11,11' -write mpr:cell +delete \
+        -size ${size} tile:mpr:cell $out
+    '';
+
+  wallpapers = {
+    starfield-noise = "${../hyprland/wallpapers/starfield-noise.jpg}";
+    candle-circle-bonfire = "${../hyprland/wallpapers/candle-circle-bonfire.png}";
+    synthwave-city-sunset = "${../hyprland/wallpapers/synthwave-city-sunset.jpg}";
+    cyberpunk-skyline = "${../hyprland/wallpapers/cyberpunk-skyline.jpg}";
+    earthrise-duo = "${../hyprland/wallpapers/earthrise-duo.png}";
+    overwatch-yorha = "${../hyprland/wallpapers/overwatch-yorha.png}";
+    yorha-grid = toString (mkGrid "12x12");
+  };
 
   ipc = command: "${getExe' config.programs.quickshell.package "qs"} -c shell ipc call ${command}";
 
@@ -36,6 +55,8 @@ let
         readonly property string gh: "${getExe pkgs.gh}"
         readonly property string symbols: "${pkgs.material-symbols}/share/fonts/truetype/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
         readonly property string quitApp: "${getExe (pkgs.callPackage ../hyprland/quit-app.nix { })}"
+        readonly property string wallpaper: "file://${wallpapers.${cfg.wallpaper}}"
+        readonly property bool tileWallpaper: ${boolToString (cfg.wallpaper == "yorha-grid")}
     }
   '';
 
@@ -60,6 +81,12 @@ in
     battery.enable = mkEnableOption "battery module";
 
     brightness.enable = mkEnableOption "backlight keys with a brightness popup";
+
+    wallpaper = mkOption {
+      type = enum (attrNames wallpapers);
+      default = "yorha-grid";
+      description = "Which wallpaper to display.";
+    };
   };
 
   config = mkIf cfg.enable {
