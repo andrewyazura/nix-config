@@ -72,7 +72,6 @@ in
 {
   bind = [
     (mkBind "SUPER + RETURN" "hl.dsp.exec_cmd('ghostty')")
-    (mkBind "ALT + SPACE" "hl.dsp.exec_cmd('hyprlauncher')")
     (mkBind "CTRL + ALT + Q" "hl.dsp.exec_cmd('${lockCommand}')")
 
     (mkBind "ALT + Q" "hl.dsp.exec_cmd('${quitApp} window')")

@@ -6,7 +6,8 @@ PanelWindow {
     id: bar
 
     required property ShellScreen modelData
-    readonly property bool overlayOpen: panel.visible || calendar.visible || song.visible || trayMenu.visible
+    readonly property bool overlayOpen: panel.visible || calendar.visible || song.visible || trayMenu.visible || launcher.visible
+    property alias launcherOpen: launcher.visible
 
     screen: modelData
     anchors {
@@ -116,6 +117,18 @@ PanelWindow {
         SongCard {
             player: media.player
             active: song.visible
+        }
+    }
+
+    Overlay {
+        id: launcher
+
+        screen: bar.screen
+        offset: Theme.spacingBarTop + bar.implicitHeight + 8
+
+        Launcher {
+            open: launcher.visible
+            onDone: launcher.visible = false
         }
     }
 }

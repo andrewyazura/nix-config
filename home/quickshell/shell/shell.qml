@@ -1,5 +1,7 @@
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Io
 
 ShellRoot {
     Wallpaper {}
@@ -11,6 +13,18 @@ ShellRoot {
     Screenshot {}
 
     Overview {}
+
+    IpcHandler {
+        target: "launcher"
+
+        function toggle(): void {
+            const open = bars.instances.find(bar => bar.launcherOpen);
+            if (open)
+                open.launcherOpen = false;
+            else
+                (bars.instances.find(bar => bar.screen.name === Hyprland.focusedMonitor?.name) ?? bars.instances[0]).launcherOpen = true;
+        }
+    }
 
     Variants {
         id: bars

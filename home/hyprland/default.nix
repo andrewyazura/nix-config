@@ -42,12 +42,6 @@ let
     angle = 45;
   };
 
-  launcher = rec {
-    fontSize = theme.fonts.size.launcher;
-    rows = 3;
-    height = 45 + rows * (2 * fontSize + 4) + (rows - 1) * 2;
-  };
-
   lockShell = pkgs.runCommand "quickshell-lock" { nativeBuildInputs = [ pkgs.qt6.qtshadertools ]; } ''
     cp -r ${./lock} $out
     chmod -R u+w $out
@@ -301,14 +295,10 @@ in
       accent_secondary = ${argb palette.accentAlt}
       rounding_large = ${toString theme.radius.launcherLarge}
       rounding_small = ${toString theme.radius.launcherSmall}
-      font_size = ${toString launcher.fontSize}
+      font_size = ${toString theme.fonts.size.launcher}
       font_family = ${theme.fonts.sans}
       font_family_monospace = ${theme.fonts.mono}
     '';
-
-    systemd.user.services.hyprlauncher.Unit.X-Restart-Triggers = [
-      "${config.xdg.configFile."hypr/hyprtoolkit.conf".source}"
-    ];
 
     services = {
       hypridle = {
@@ -318,18 +308,6 @@ in
             lock_cmd = lockCommand;
             before_sleep_cmd = "loginctl lock-session";
             after_sleep_cmd = ''hyprctl dispatch "hl.dsp.dpms('on')"'';
-          };
-        };
-      };
-
-      hyprlauncher = {
-        enable = true;
-        settings = {
-          general = {
-            grab_focus = true;
-          };
-          ui = {
-            window_size = "440, ${toString launcher.height}";
           };
         };
       };

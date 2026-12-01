@@ -57,6 +57,7 @@ let
         readonly property string quitApp: "${getExe (pkgs.callPackage ../hyprland/quit-app.nix { })}"
         readonly property string wallpaper: "file://${wallpapers.${cfg.wallpaper}}"
         readonly property bool tileWallpaper: ${boolToString (cfg.wallpaper == "yorha-grid")}
+        readonly property string launcherHistory: "${config.xdg.stateHome}/quickshell/launcher.json"
     }
   '';
 
@@ -110,6 +111,7 @@ in
     wayland.windowManager.hyprland.settings.bind = [
       (mkBind "ALT + SHIFT + 4" (ipc "screenshot region"))
       (mkBind "SUPER + TAB" (ipc "overview toggle"))
+      (mkBind "ALT + SPACE" (ipc "launcher toggle"))
     ]
     ++ optionals cfg.brightness.enable [
       (mkLockedBind "XF86MonBrightnessUp" "${getExe pkgs.brightnessctl} set 5%+ && ${ipc "osd brightness"}")
