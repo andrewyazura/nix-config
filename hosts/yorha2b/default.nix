@@ -28,6 +28,7 @@
     oo7.enable = true;
     sunshine.enable = true;
     tailscale.enable = true;
+    uxplay.enable = true;
 
     whisper-cpp = {
       enable = true;

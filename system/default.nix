@@ -21,6 +21,7 @@
     ./profiles
     ./sunshine
     ./tailscale
+    ./uxplay
     ./whisper-cpp
     ./wivrn
     ./wooting

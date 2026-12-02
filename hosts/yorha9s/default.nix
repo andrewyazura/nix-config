@@ -22,6 +22,7 @@
 
     hyprland.enable = true;
     tailscale.enable = true;
+    uxplay.enable = true;
   };
 
   home-manager.users.andrew = {
