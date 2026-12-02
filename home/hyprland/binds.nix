@@ -90,6 +90,9 @@ in
     (mkBind "SUPER + CTRL + H" "hl.dsp.layout('consume_or_expel prev')")
     (mkBind "SUPER + CTRL + L" "hl.dsp.layout('consume_or_expel next')")
 
+    (mkBind "SUPER + CTRL + SHIFT + H" "hl.dsp.workspace.move({ monitor = 'l' })")
+    (mkBind "SUPER + CTRL + SHIFT + L" "hl.dsp.workspace.move({ monitor = 'r' })")
+
     (mkMouseBind "SUPER + mouse:272" "hl.dsp.window.drag()")
     (mkMouseBind "SUPER + mouse:273" "hl.dsp.window.resize()")
 
