@@ -11,7 +11,6 @@
       home = "${config.home.homeDirectory}/Documents/claude";
       nix = "/etc/nix-darwin";
     };
-    colima.enable = true;
     ghostty.fontSize = 11;
     ideavim.enable = true;
     tmux.showBattery = true;
