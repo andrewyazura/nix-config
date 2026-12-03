@@ -138,4 +138,12 @@ vim.diagnostic.config({
 	signs = true,
 	underline = true,
 	severity_sort = true,
+	float = { border = "rounded", source = "if_many" },
+	jump = {
+		on_jump = function(diagnostic, bufnr)
+			if diagnostic then
+				vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+			end
+		end,
+	},
 })

@@ -35,8 +35,9 @@ trouble.setup({
 	follow = false,
 	pinned = true,
 	win = {
-		position = "right",
-		size = 60,
+		position = "bottom",
+		size = 12,
+		wo = { wrap = true },
 	},
 	modes = modes,
 })
