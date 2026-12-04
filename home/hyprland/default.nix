@@ -158,6 +158,7 @@ in
 
           render = {
             direct_scanout = 1;
+            cm_auto_hdr = 0;
           };
 
           misc = {
