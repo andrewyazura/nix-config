@@ -159,8 +159,15 @@ in
                 trash_id = "d1d67249d3890e49bc12e275d989a7e9";
                 reset_unmatched_scores.enabled = true;
               }
+              {
+                trash_id = "64fb5f9858489bdac2af690e27c8f42f";
+                reset_unmatched_scores.enabled = true;
+              }
             ];
-            custom_format_groups.skip = [ "f8bf8eab4617f12dfdbd16303d8da245" ];
+            custom_format_groups.skip = [
+              "f8bf8eab4617f12dfdbd16303d8da245"
+              "9d5acd8f1da78dfbae788182f7605200"
+            ];
             custom_formats = [
               {
                 trash_ids = [ "9170d55c319f4fe40da8711ba9d8050d" ];
@@ -170,6 +177,10 @@ in
                     score = 2000;
                   }
                 ];
+              }
+              {
+                trash_ids = [ "923b6abef9b17f937fab56cfcf89e1f1" ];
+                assign_scores_to = [ { trash_id = "64fb5f9858489bdac2af690e27c8f42f"; } ];
               }
             ];
           };
@@ -214,6 +225,24 @@ in
                   until_score = 2000;
                 };
               }
+              {
+                trash_id = "d1498e7d189fbe6c7110ceaabb7473e6";
+                reset_unmatched_scores.enabled = true;
+                qualities = [
+                  {
+                    name = "2160p";
+                    qualities = [
+                      "Bluray-2160p"
+                      "WEBDL-2160p"
+                      "WEBRip-2160p"
+                    ];
+                  }
+                ];
+                upgrade = {
+                  allowed = true;
+                  until_quality = "2160p";
+                };
+              }
             ];
             custom_format_groups.skip = [ "158188097a58d7687dee647e04af0da3" ];
             custom_formats = [
@@ -225,6 +254,10 @@ in
                     score = 2000;
                   }
                 ];
+              }
+              {
+                trash_ids = [ "9b27ab6498ec0f31a3353992e19434ca" ];
+                assign_scores_to = [ { trash_id = "d1498e7d189fbe6c7110ceaabb7473e6"; } ];
               }
             ];
           };
