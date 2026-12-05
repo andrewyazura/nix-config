@@ -1,4 +1,6 @@
 {
+  imports = [ ../nixos-rebuild-sudo.nix ];
+
   users.users.andrew.extraGroups = [
     "gamemode"
     "media"
@@ -9,7 +11,7 @@
       users = [ "andrew" ];
       commands = [
         {
-          command = "/run/current-system/sw/bin/nixos-rebuild";
+          command = "/run/current-system/sw/bin/systemctl restart recyclarr.service";
           options = [ "NOPASSWD" ];
         }
       ];
