@@ -15,6 +15,22 @@ Item {
 
     implicitHeight: 24
 
+    MouseArea {
+        id: scroll
+
+        property real delta: 0
+
+        anchors.fill: parent
+        acceptedButtons: Qt.NoButton
+        onWheel: event => {
+            scroll.delta += event.angleDelta.y;
+            const notches = Math.trunc(scroll.delta / 120);
+            scroll.delta -= notches * 120;
+            if (notches !== 0)
+                slider.moved(Math.min(1, Math.max(0, slider.value + notches * 0.02)));
+        }
+    }
+
     Icon {
         id: symbol
 
