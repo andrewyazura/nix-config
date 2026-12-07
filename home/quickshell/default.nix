@@ -55,6 +55,7 @@ let
         readonly property string gh: "${getExe pkgs.gh}"
         readonly property string symbols: "${pkgs.material-symbols}/share/fonts/truetype/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
         readonly property string quitApp: "${getExe (pkgs.callPackage ../hyprland/quit-app.nix { })}"
+        readonly property string focusApp: "${getExe (pkgs.callPackage ../hyprland/focus-app.nix { })}"
         readonly property string wallpaper: "file://${wallpapers.${cfg.wallpaper}}"
         readonly property bool tileWallpaper: ${boolToString (cfg.wallpaper == "yorha-grid")}
         readonly property string launcherHistory: "${config.xdg.stateHome}/quickshell/launcher.json"

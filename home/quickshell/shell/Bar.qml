@@ -18,11 +18,8 @@ PanelWindow {
         const within = block => block.mapFromItem(null, x - Theme.spacingEdge, y - Theme.spacingBarTop);
         const icon = tray.iconAt(within(tray));
         if (icon) {
-            const shown = popup === trayMenu ? menu.item : null;
             popup.visible = false;
-            icon.click(button);
-            if (shown && menu.item === shown)
-                trayMenu.visible = false;
+            icon.click(button, popup === trayMenu && menu.item === icon.modelData);
         } else if (button === Qt.LeftButton) {
             const popups = [[clock, calendar], [media.target, song], [status, panel]];
             const hit = popups.find(([block]) => block.visible && block.contains(within(block)));

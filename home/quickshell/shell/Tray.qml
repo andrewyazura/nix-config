@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
@@ -33,19 +34,36 @@ Row {
 
             required property SystemTrayItem modelData
 
-            function click(button: int): void {
+            function openMenu(): void {
+                tray.menuRequested(modelData, mapToItem(null, width / 2, 0).x);
+            }
+
+            function click(button: int, menuShown: bool): void {
                 if (button === Qt.LeftButton && !modelData.onlyMenu) {
-                    modelData.activate();
+                    focusApp.menuShown = menuShown;
+                    focusApp.running = true;
                 } else if (button === Qt.MiddleButton) {
                     modelData.secondaryActivate();
-                } else {
-                    tray.menuRequested(modelData, mapToItem(null, width / 2, 0).x);
+                } else if (!menuShown) {
+                    openMenu();
                 }
             }
 
             anchors.verticalCenter: parent.verticalCenter
             implicitWidth: 18
             implicitHeight: 18
+
+            Process {
+                id: focusApp
+
+                property bool menuShown: false
+
+                command: [Config.focusApp, item.modelData.id]
+                onExited: code => {
+                    if (code !== 0 && !menuShown)
+                        item.openMenu();
+                }
+            }
 
             IconImage {
                 anchors.fill: parent
@@ -55,7 +73,7 @@ Row {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
-                onClicked: event => item.click(event.button)
+                onClicked: event => item.click(event.button, false)
                 onWheel: event => item.modelData.scroll(event.angleDelta.y, false)
             }
         }
