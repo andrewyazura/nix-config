@@ -9,6 +9,8 @@ PanelWindow {
     required property real offset
     property real centerX: -1
 
+    signal clickedOutside(real x, real y, int button)
+
     anchors {
         top: true
         bottom: true
@@ -24,7 +26,12 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: overlay.visible = false
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+        onClicked: event => {
+            if (event.button === Qt.LeftButton)
+                overlay.visible = false;
+            overlay.clickedOutside(event.x, event.y, event.button);
+        }
     }
 
     Item {

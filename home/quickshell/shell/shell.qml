@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -31,6 +33,11 @@ ShellRoot {
 
         model: Quickshell.screens
 
-        Bar {}
+        Bar {
+            id: bar
+
+            onOverlayOpenChanged: if (overlayOpen)
+                bars.instances.filter(other => other !== bar).forEach(other => other.closePopups())
+        }
     }
 }

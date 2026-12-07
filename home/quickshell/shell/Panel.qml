@@ -26,6 +26,8 @@ PanelWindow {
             power_settings_new: ["systemctl", "poweroff"]
         })
 
+    signal clickedOutside(real x, real y, int button)
+
     function run(command: list<string>): void {
         visible = false;
         Quickshell.execDetached(command);
@@ -130,7 +132,12 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: panel.visible = false
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+        onClicked: event => {
+            if (event.button === Qt.LeftButton)
+                panel.visible = false;
+            panel.clickedOutside(event.x, event.y, event.button);
+        }
     }
 
     Rectangle {

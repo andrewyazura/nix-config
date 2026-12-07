@@ -14,6 +14,10 @@ Row {
 
     signal menuRequested(SystemTrayItem item, real x)
 
+    function iconAt(point: point): var {
+        return childAt(point.x, point.y);
+    }
+
     anchors.verticalCenter: parent?.verticalCenter
     spacing: 9
 
@@ -29,6 +33,16 @@ Row {
 
             required property SystemTrayItem modelData
 
+            function click(button: int): void {
+                if (button === Qt.LeftButton && !modelData.onlyMenu) {
+                    modelData.activate();
+                } else if (button === Qt.MiddleButton) {
+                    modelData.secondaryActivate();
+                } else {
+                    tray.menuRequested(modelData, mapToItem(null, width / 2, 0).x);
+                }
+            }
+
             anchors.verticalCenter: parent.verticalCenter
             implicitWidth: 18
             implicitHeight: 18
@@ -41,21 +55,20 @@ Row {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
-                onClicked: event => {
-                    if (event.button === Qt.LeftButton && !item.modelData.onlyMenu) {
-                        item.modelData.activate();
-                    } else if (event.button === Qt.MiddleButton) {
-                        item.modelData.secondaryActivate();
-                    } else {
-                        tray.menuRequested(item.modelData, item.mapToItem(null, item.width / 2, 0).x);
-                    }
-                }
+                onClicked: event => item.click(event.button)
                 onWheel: event => item.modelData.scroll(event.angleDelta.y, false)
             }
         }
     }
 
     Icon {
+        id: microphone
+
+        function click(button: int): void {
+            if (button === Qt.LeftButton)
+                tray.source.audio.muted = !tray.muted;
+        }
+
         anchors.verticalCenter: parent.verticalCenter
         visible: tray.muted
         color: Theme.red
@@ -63,7 +76,7 @@ Row {
 
         MouseArea {
             anchors.fill: parent
-            onClicked: tray.source.audio.muted = !tray.muted
+            onClicked: event => microphone.click(event.button)
         }
     }
 }

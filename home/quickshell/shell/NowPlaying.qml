@@ -12,6 +12,7 @@ Row {
     }
     readonly property bool playing: player?.isPlaying ?? false
     readonly property real blockCenter: block.x + block.width / 2
+    readonly property Item target: block
 
     signal clicked
 
