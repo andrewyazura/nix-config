@@ -33,9 +33,13 @@ PanelWindow {
     }
 
     Island {
+        id: centre
+
         anchors.horizontalCenter: parent.horizontalCenter
 
         Clock {
+            id: clock
+
             onClicked: calendar.visible = !calendar.visible
         }
 
@@ -79,6 +83,7 @@ PanelWindow {
 
         screen: bar.screen
         offset: Theme.spacingBarTop + bar.implicitHeight + 8
+        pointsAt: Theme.spacingEdge + status.parent.x + status.x + status.width / 2
     }
 
     Overlay {
@@ -86,6 +91,7 @@ PanelWindow {
 
         screen: bar.screen
         offset: Theme.spacingBarTop + bar.implicitHeight + 8
+        centerX: Theme.spacingEdge + centre.x + clock.parent.x + clock.x + clock.width / 2
         onVisibleChanged: if (visible)
             month.offset = 0
 
@@ -113,6 +119,7 @@ PanelWindow {
 
         screen: bar.screen
         offset: Theme.spacingBarTop + bar.implicitHeight + 8
+        centerX: Theme.spacingEdge + centre.x + media.parent.x + media.x + media.blockCenter
 
         SongCard {
             player: media.player

@@ -10,6 +10,7 @@ PanelWindow {
     id: panel
 
     required property real offset
+    required property real pointsAt
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property PwNode source: Pipewire.defaultAudioSource
     readonly property bool sinkMuted: sink?.audio?.muted ?? false
@@ -375,6 +376,11 @@ PanelWindow {
                 }
             }
         }
+    }
+
+    Tip {
+        card: frame
+        pointsAt: panel.pointsAt
     }
 
     Component {

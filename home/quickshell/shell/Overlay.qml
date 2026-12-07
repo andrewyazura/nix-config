@@ -38,4 +38,10 @@ PanelWindow {
         focus: true
         Keys.onEscapePressed: overlay.visible = false
     }
+
+    Tip {
+        visible: overlay.centerX >= 0
+        card: holder
+        pointsAt: overlay.centerX
+    }
 }

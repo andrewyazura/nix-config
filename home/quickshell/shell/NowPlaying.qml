@@ -11,6 +11,7 @@ Row {
         return players.find(p => p.isPlaying) ?? players[0] ?? null;
     }
     readonly property bool playing: player?.isPlaying ?? false
+    readonly property real blockCenter: block.x + block.width / 2
 
     signal clicked
 
@@ -26,6 +27,8 @@ Row {
     }
 
     Item {
+        id: block
+
         anchors.verticalCenter: parent.verticalCenter
         implicitWidth: track.implicitWidth
         implicitHeight: 34
