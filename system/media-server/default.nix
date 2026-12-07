@@ -247,15 +247,6 @@ in
             custom_format_groups.skip = [ "158188097a58d7687dee647e04af0da3" ];
             custom_formats = [
               {
-                trash_ids = [ "c9eafd50846d299b862ca9bb6ea91950" ];
-                assign_scores_to = [
-                  {
-                    trash_id = "72dae194fc92bf828f32cde7744e51a1";
-                    score = 2000;
-                  }
-                ];
-              }
-              {
                 trash_ids = [ "9b27ab6498ec0f31a3353992e19434ca" ];
                 assign_scores_to = [ { trash_id = "d1498e7d189fbe6c7110ceaabb7473e6"; } ];
               }
