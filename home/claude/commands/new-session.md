@@ -56,11 +56,14 @@ permanent or on demand, stop and report it. Do not start a second one.
 
 Personal account uses `claude`. Corporate account uses `claude-corp`.
 
+`<host>` is the host above, up to the first dot. `<slug>` is the project slug from
+step 2. On `bunker`, leave out `--chrome`.
+
 ```
 env -i HOME="$HOME" USER="$USER" LOGNAME="$USER" TERM=xterm-256color LANG=en_US.UTF-8 \
   ${TMUX_TMPDIR:+"TMUX_TMPDIR=$TMUX_TMPDIR"} \
   "$(command -v tmux)" -L claude-rc -f /dev/null new-session -d -s <name> -c <path> \
-  "$(command -v zsh) -lc 'while true; do <claude|claude-corp> remote-control --permission-mode bypassPermissions --spawn same-dir; sleep 10; done'"
+  "$(command -v zsh) -lc 'while true; do <claude|claude-corp> remote-control --permission-mode bypassPermissions --spawn same-dir --remote-control-session-name-prefix <host>-<slug> --chrome; sleep 10; done'"
 tmux -L claude-rc set-option -t '=<name>:' @on-demand 1
 ```
 

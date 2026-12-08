@@ -42,6 +42,7 @@ in
           notes = "/home/agent/Documents/notes";
           nix = "/home/agent/Documents/nix/config";
         };
+        instances.personal.remoteControlChrome = false;
       };
       git.enable = true;
       zsh.enable = true;

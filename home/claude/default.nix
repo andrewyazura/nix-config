@@ -3,6 +3,7 @@
   config,
   pkgs,
   inputs,
+  osConfig,
   ...
 }:
 with lib;
@@ -132,7 +133,7 @@ let
       mapAttrsToList (server: directory: {
         session = "${name}-${server}";
         inherit directory;
-        pane = "${pkgs.zsh}/bin/zsh -lc ${escapeShellArg "while true; do ${i.command} remote-control --permission-mode bypassPermissions --spawn same-dir --no-create-session-in-dir; sleep 10; done"}";
+        pane = "${pkgs.zsh}/bin/zsh -lc ${escapeShellArg "while true; do ${i.command} remote-control --permission-mode bypassPermissions --spawn same-dir --remote-control-session-name-prefix ${osConfig.networking.hostName}-${server}${optionalString i.remoteControlChrome " --chrome"}; sleep 10; done"}";
       }) i.remoteControl
     ) cfg.instances
   );
