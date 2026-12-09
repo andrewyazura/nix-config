@@ -17,6 +17,7 @@ in
     home.packages = with pkgs; [
       ffmpeg
       mpv
+      scrcpy
       yt-dlp
     ];
   };
