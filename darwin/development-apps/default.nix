@@ -34,6 +34,7 @@ in
         "orbstack"
         "pritunl"
         "proxyman"
+        "stablyai/orca/orca"
         "tuple"
       ];
     };
