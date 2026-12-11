@@ -30,11 +30,6 @@
     tailscale.enable = true;
     uxplay.enable = true;
 
-    whisper-cpp = {
-      enable = true;
-      package = pkgs.whisper-cpp-vulkan;
-    };
-
     wivrn.enable = true;
     wooting.enable = true;
   };
