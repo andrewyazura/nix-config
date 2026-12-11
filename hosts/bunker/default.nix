@@ -49,6 +49,7 @@ in
     ./apps/birthday-api.nix
     ./apps/birthday-bot.nix
     ./apps/claude-agent.nix
+    ./apps/minecraft-sister.nix
     ./apps/minecraft.nix
     ./apps/monitoring.nix
     ./apps/ntfy.nix
