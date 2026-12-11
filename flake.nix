@@ -40,7 +40,7 @@
     };
 
     spotifast = {
-      url = "github:crmne/spotifast/v0.17.3";
+      url = "github:crmne/spotifast/v0.18.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
