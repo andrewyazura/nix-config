@@ -229,11 +229,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796026689,
-        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+        "lastModified": 1796676218,
+        "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+        "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
         "type": "github"
       },
       "original": {
@@ -392,11 +392,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1796520218,
-        "narHash": "sha256-LKbD/dMyM5CNRIBvGv9vukPHKkodR6/Ym/JiL3sOipg=",
+        "lastModified": 1796671789,
+        "narHash": "sha256-VtQ8Gi6QLKnPyoS/kNq9SHcF/d9GfuOrgVOKVeSBJjE=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "9564c9eda70cfff47542c78a53f4cfaeff635c49",
+        "rev": "c459db3f53ab2d94309434c4a67bfd0287844f14",
         "type": "github"
       },
       "original": {
@@ -433,11 +433,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796531898,
-        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -522,11 +522,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1796417538,
-        "narHash": "sha256-YL8LZ5XmlcQRuaw4NlH6L5tKtBqumfw12qTyBjMJWaY=",
+        "lastModified": 1796670606,
+        "narHash": "sha256-5gjtf5rB1tnYDH0p0pJQnPEgbHAwya/JOx7/lzRmtHk=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "a6a518a1a789a7e6fcc6fecaa76bb57420f7f329",
+        "rev": "361cb009d331c0a17f9138e0c52c0ad2c7c92592",
         "type": "github"
       },
       "original": {
@@ -790,11 +790,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796523853,
-        "narHash": "sha256-us7bWsz1Qd5gEaOZJKHCq27pdTbzyeg4hspXWum5Jhs=",
+        "lastModified": 1796591634,
+        "narHash": "sha256-IZQXVfDEH3uBVS77qbAltNd0Fjx832dkcCbbWFV4M3w=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "63721512e2c96f940a270931d83ed79cc5e57497",
+        "rev": "47d60cdb05938286ffaa99a5a8bdb88fff23b983",
         "type": "github"
       },
       "original": {
@@ -832,11 +832,11 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1796345251,
-        "narHash": "sha256-uW+OtV7QOlT3lmf2Xz5+PHOG1kE0CfBT8w1fg8rACSI=",
+        "lastModified": 1796629120,
+        "narHash": "sha256-g97PJIfNKuUwJUu1wNjh5WIZA3ZMrFC0cCyEwRpEaVk=",
         "owner": "Infinidoge",
         "repo": "nix-minecraft",
-        "rev": "fcb84e73ad9601b13be72a1f0c47b72306b6de29",
+        "rev": "54f9705c127debdf3c1ddb8d741624ff49808a44",
         "type": "github"
       },
       "original": {
@@ -850,11 +850,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1796139414,
-        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+        "lastModified": 1796585350,
+        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
         "type": "github"
       },
       "original": {
@@ -1346,16 +1346,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795971226,
-        "narHash": "sha256-vWzI8anVhhBqjB9/djYZ4B3u2aB9XIqgNPz3TIYvzVI=",
+        "lastModified": 1796633970,
+        "narHash": "sha256-SdL9Xe222B58LsA04ublFmwsIb9i7ESUJhZL4xml0Es=",
         "owner": "crmne",
         "repo": "spotifast",
-        "rev": "4510aef66627952600a66d7f80cf434c5ec329a8",
+        "rev": "fbda30df6d7420b8bb07d1541c69455cc2005bdd",
         "type": "github"
       },
       "original": {
         "owner": "crmne",
-        "ref": "v0.17.3",
+        "ref": "v0.18.0",
         "repo": "spotifast",
         "type": "github"
       }
