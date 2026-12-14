@@ -222,6 +222,16 @@ in
             _args = [
               {
                 match = {
+                  class = "anki";
+                };
+                workspace = "special:scratch silent";
+              }
+            ];
+          }
+          {
+            _args = [
+              {
+                match = {
                   class = "com.mitchellh.ghostty";
                 };
                 opacity = "1.0 override";
