@@ -45,7 +45,11 @@ in
       config-version = 12;
     };
 
-    whitelist.andrewyazura = "2629aa63-faec-4548-bdc0-260850cf3cbf";
+    whitelist = {
+      andrewyazura = "2629aa63-faec-4548-bdc0-260850cf3cbf";
+      ".andrewyazura" = "00000000-0000-0000-0009-01f8c29d7f79";
+      ".sonichka7104" = "00000000-0000-0000-0009-01f68c664b09";
+    };
     operators.andrewyazura = "2629aa63-faec-4548-bdc0-260850cf3cbf";
 
     serverProperties = {
