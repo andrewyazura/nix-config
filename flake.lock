@@ -101,11 +101,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1791420085,
-        "narHash": "sha256-mDtG7KSeIzKv0RWtfviCrnzZ6p1/lDCTjjSDLwt57bE=",
+        "lastModified": 1797892720,
+        "narHash": "sha256-pftmb35jGDYsjqmxqw1fTeVWn8pnUiNFsJoOQAoQE2s=",
         "ref": "refs/heads/main",
-        "rev": "0aa02899ff6b813e09bea6da6b18ce0f8a2131eb",
-        "revCount": 39,
+        "rev": "d11e124b579dfd8c29cfcd9c10a310ab6188708d",
+        "revCount": 40,
         "type": "git",
         "url": "ssh://git@github.com/andrewyazura/bingo.git"
       },
