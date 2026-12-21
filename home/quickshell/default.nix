@@ -69,6 +69,14 @@ let
     cp ${pkgs.callPackage ../theme/qml.nix { }} $out/Theme.qml
     cp ${settings} $out/Config.qml
   '';
+
+  startAfterNetworkManager = pkgs.writeShellScript "quickshell-after-networkmanager" ''
+    for _ in {1..60}; do
+      ${pkgs.systemd}/bin/busctl --system status org.freedesktop.NetworkManager &>/dev/null && break
+      ${pkgs.coreutils}/bin/sleep 0.5
+    done
+    exec ${getExe config.programs.quickshell.package} --config shell
+  '';
 in
 {
   options.modules.quickshell = with types; {
@@ -104,9 +112,12 @@ in
       };
     };
 
-    systemd.user.services.quickshell.Unit = {
-      PartOf = [ "hyprland-session.target" ];
-      X-Restart-Triggers = [ "${shell}" ];
+    systemd.user.services.quickshell = {
+      Unit = {
+        PartOf = [ "hyprland-session.target" ];
+        X-Restart-Triggers = [ "${shell}" ];
+      };
+      Service.ExecStart = mkForce "${startAfterNetworkManager}";
     };
 
     wayland.windowManager.hyprland.settings.bind = [
