@@ -27,6 +27,7 @@ in
       ]
       ++ (with inputs; [
         ghostty.packages.x86_64-linux.default
+        sidra.packages.x86_64-linux.default
         spotifast.packages.x86_64-linux.spotifast
       ])
       ++ (with inputs.llm-agents.packages.x86_64-linux; [

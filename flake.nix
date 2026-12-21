@@ -44,6 +44,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sidra = {
+      url = "github:wimpysworld/sidra/6dca7c5ed711754f7aac2dd8d3dfe84021eb61e6";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     attic.url = "github:zhaofengli/attic/7a19204df10d606c5070e6bb72615c3461900c05";
     beast-music-app.url = "git+ssh://git@github.com/yaroslavpashynskyi/BeastMusic.git";
     bingo-app.url = "git+ssh://git@github.com/andrewyazura/bingo.git";

@@ -1341,6 +1341,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_11",
         "private-config": "private-config",
+        "sidra": "sidra",
         "sops-nix": "sops-nix",
         "spotifast": "spotifast",
         "stresses-bot-app": "stresses-bot-app",
@@ -1365,6 +1366,27 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sidra": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797329227,
+        "narHash": "sha256-FEPYxrgbBBbgQ5+vJBYYaAYQYSJ6qkVro1/QbDr9LSY=",
+        "owner": "wimpysworld",
+        "repo": "sidra",
+        "rev": "6dca7c5ed711754f7aac2dd8d3dfe84021eb61e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wimpysworld",
+        "repo": "sidra",
+        "rev": "6dca7c5ed711754f7aac2dd8d3dfe84021eb61e6",
         "type": "github"
       }
     },
