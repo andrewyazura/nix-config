@@ -23,6 +23,7 @@
     ./media-packages
     ./neovim
     ./obs
+    ./pi
     ./polybar
     ./profiles
     ./quickshell

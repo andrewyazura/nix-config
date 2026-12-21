@@ -60,6 +60,7 @@ in
         antigravity.enable = mkDefault true;
         claude.enable = mkDefault true;
         codex.enable = mkDefault true;
+        pi.enable = mkDefault true;
       };
     })
   ];
