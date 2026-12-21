@@ -5,6 +5,7 @@
     ./base-packages
     ./btop
     ./claude
+    ./codex
     ./colima
     ./cs2
     ./dev-packages

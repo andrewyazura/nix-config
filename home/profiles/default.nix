@@ -59,6 +59,7 @@ in
       modules = {
         antigravity.enable = mkDefault true;
         claude.enable = mkDefault true;
+        codex.enable = mkDefault true;
       };
     })
   ];
