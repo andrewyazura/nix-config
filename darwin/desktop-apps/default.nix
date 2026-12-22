@@ -14,6 +14,7 @@ in
       "anki"
       "antigravity"
       "betterdisplay"
+      "chatgpt"
       "claude"
       "crmne/tap/spotifast"
       "discord"
