@@ -84,6 +84,10 @@ in
             default = null;
             type = nullOr str;
           };
+          orientation = mkOption {
+            default = null;
+            type = nullOr str;
+          };
         };
       });
     };
@@ -117,7 +121,7 @@ in
 
             no_focus_fallback = true;
             resize_on_border = true;
-            layout = "scrolling";
+            layout = "master";
             allow_tearing = true;
           };
 
@@ -127,6 +131,13 @@ in
             shadow.enabled = false;
             active_opacity = 1.0;
             inactive_opacity = 1.0;
+          };
+
+          master = {
+            mfact = 0.6;
+            new_status = "slave";
+            new_on_top = true;
+            orientation = "left";
           };
 
           binds = {
@@ -279,18 +290,29 @@ in
         };
 
         monitor = builtins.map (monitor: {
-          _args = [ (filterAttrs (n: v: n != "workspace" && v != null) monitor) ];
+          _args = [ (filterAttrs (n: v: n != "workspace" && n != "orientation" && v != null) monitor) ];
         }) cfg.output;
 
-        workspace_rule = builtins.map (monitor: {
-          _args = [
-            {
-              inherit (monitor) workspace;
-              monitor = monitor.output;
-              default = true;
-            }
-          ];
-        }) (filter (monitor: monitor.workspace != null) cfg.output);
+        workspace_rule =
+          builtins.map (monitor: {
+            _args = [
+              {
+                inherit (monitor) workspace;
+                monitor = monitor.output;
+                default = true;
+              }
+            ];
+          }) (filter (monitor: monitor.workspace != null) cfg.output)
+          ++ builtins.map (monitor: {
+            _args = [
+              {
+                workspace = "m[${monitor.output}]";
+                layout_opts = {
+                  inherit (monitor) orientation;
+                };
+              }
+            ];
+          }) (filter (monitor: monitor.orientation != null) cfg.output);
       }
       // binds;
     };

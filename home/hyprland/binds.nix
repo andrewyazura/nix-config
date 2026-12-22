@@ -87,8 +87,8 @@ in
     (mkBind "SUPER + SHIFT + K" "hl.dsp.window.move({ direction = 'up', group_aware = true })")
     (mkBind "SUPER + SHIFT + L" "hl.dsp.window.move({ direction = 'right', group_aware = true })")
 
-    (mkBind "SUPER + CTRL + H" "hl.dsp.layout('consume_or_expel prev')")
-    (mkBind "SUPER + CTRL + L" "hl.dsp.layout('consume_or_expel next')")
+    (mkBind "SUPER + CTRL + H" "hl.dsp.layout('mfact -0.05')")
+    (mkBind "SUPER + CTRL + L" "hl.dsp.layout('mfact +0.05')")
 
     (mkBind "SUPER + CTRL + SHIFT + H" "hl.dsp.workspace.move({ monitor = 'l' })")
     (mkBind "SUPER + CTRL + SHIFT + L" "hl.dsp.workspace.move({ monitor = 'r' })")
@@ -96,10 +96,10 @@ in
     (mkMouseBind "SUPER + mouse:272" "hl.dsp.window.drag()")
     (mkMouseBind "SUPER + mouse:273" "hl.dsp.window.resize()")
 
-    (mkBind "SUPER + E" "hl.dsp.layout('colresize +conf')")
+    (mkBind "SUPER + E" "hl.dsp.layout('swapwithmaster auto')")
     (mkBind "SUPER + W" "hl.dsp.group.toggle()")
-    (mkBind "SUPER + B" "hl.dsp.layout('fit visible')")
-    (mkBind "SUPER + V" "hl.dsp.layout('center')")
+    (mkBind "SUPER + B" "hl.dsp.layout('orientationcycle left center right')")
+    (mkBind "SUPER + M" "hl.dsp.window.fullscreen({ mode = 'maximized' })")
     (mkBind "SUPER + F" "hl.dsp.window.fullscreen()")
     (mkBind "SUPER + N" "function() hl.dispatch(hl.dsp.window.cycle_next({ floating = not hl.get_active_window().floating })); hl.dispatch(hl.dsp.window.bring_to_top()) end")
     (mkBind "SUPER + SHIFT + N" "hl.dsp.window.float({ action = 'toggle' })")

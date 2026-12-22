@@ -68,6 +68,7 @@
             position = "0x0";
             bitdepth = 8;
             workspace = "1";
+            orientation = "right";
           }
           {
             output = "HEADLESS-1";
