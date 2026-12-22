@@ -16,7 +16,6 @@ in
       "betterdisplay"
       "chatgpt"
       "claude"
-      "crmne/tap/spotifast"
       "discord"
       "ghostty"
       "google-chrome"

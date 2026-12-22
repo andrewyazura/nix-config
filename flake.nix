@@ -39,11 +39,6 @@
       url = "github:hyprwm/Hyprland";
     };
 
-    spotifast = {
-      url = "github:crmne/spotifast/v0.18.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sidra = {
       url = "github:wimpysworld/sidra/6dca7c5ed711754f7aac2dd8d3dfe84021eb61e6";
       inputs.nixpkgs.follows = "nixpkgs";

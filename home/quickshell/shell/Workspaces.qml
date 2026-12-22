@@ -21,7 +21,6 @@ Row {
             "org.qbittorrent.qBittorrent": "skull",
             "org.telegram.desktop": "chat",
             "signal": "chat",
-            "spotifast": "music_note",
             "steam": "sports_esports",
             "vesktop": "headset_mic"
         })

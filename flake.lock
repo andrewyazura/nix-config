@@ -1343,30 +1343,8 @@
         "private-config": "private-config",
         "sidra": "sidra",
         "sops-nix": "sops-nix",
-        "spotifast": "spotifast",
         "stresses-bot-app": "stresses-bot-app",
         "vpn-confinement": "vpn-confinement"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "spotifast",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795860178,
-        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
       }
     },
     "sidra": {
@@ -1407,28 +1385,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "spotifast": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1796633970,
-        "narHash": "sha256-SdL9Xe222B58LsA04ublFmwsIb9i7ESUJhZL4xml0Es=",
-        "owner": "crmne",
-        "repo": "spotifast",
-        "rev": "fbda30df6d7420b8bb07d1541c69455cc2005bdd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "crmne",
-        "ref": "v0.18.0",
-        "repo": "spotifast",
         "type": "github"
       }
     },
