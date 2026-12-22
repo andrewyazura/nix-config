@@ -82,7 +82,7 @@ in
     alertmanager = {
       enable = true;
       listenAddress = "127.0.0.1";
-      environmentFile = config.sops.secrets.ntfy-env.path;
+      environmentFile = config.sops.secrets.alertmanager-env.path;
       configuration = {
         route = {
           receiver = "ntfy";

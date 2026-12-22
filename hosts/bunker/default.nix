@@ -188,6 +188,12 @@ in
         mode = "0400";
       };
 
+      alertmanager-env = {
+        sopsFile = ../../secrets/alertmanager-env;
+        format = "binary";
+        restartUnits = [ "alertmanager.service" ];
+      };
+
       attic-env = {
         sopsFile = ../../secrets/attic-env;
         format = "binary";
