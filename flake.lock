@@ -1159,11 +1159,11 @@
         "nixpkgs": "nixpkgs_12"
       },
       "locked": {
-        "lastModified": 1796036460,
-        "narHash": "sha256-L/pD2JIwFGDj2eXNfvVU6LLF/hi0lwqFEfvZnRzTIwI=",
+        "lastModified": 1797908397,
+        "narHash": "sha256-89QkoEXqTHZQhZvPRQOdPljNUOLfmFEXO4Rx/ct1VEo=",
         "ref": "refs/heads/main",
-        "rev": "0c52a6814cfe11e7362a0bfeed62901da2538212",
-        "revCount": 74,
+        "rev": "2f6f4f1695c893d506f8ea029dbc6fa8ba8c9da2",
+        "revCount": 75,
         "type": "git",
         "url": "ssh://git@github.com/andrewyazura/private-nix-config.git"
       },

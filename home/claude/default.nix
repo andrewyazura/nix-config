@@ -205,19 +205,5 @@ in
           };
           Install.WantedBy = [ "default.target" ];
         };
-
-    launchd.agents.claude-remote-control =
-      mkIf (pkgs.stdenv.hostPlatform.isDarwin && remoteControlServers != [ ])
-        {
-          enable = true;
-          config = {
-            ProgramArguments = [ "${remoteControlScript}" ];
-            KeepAlive = true;
-            RunAtLoad = true;
-            ProcessType = "Background";
-            StandardOutPath = "${homeDirectory}/Library/Logs/claude-remote-control.log";
-            StandardErrorPath = "${homeDirectory}/Library/Logs/claude-remote-control.log";
-          };
-        };
   };
 }

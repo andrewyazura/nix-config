@@ -7,10 +7,6 @@
       development.enable = true;
     };
 
-    claude.instances.personal.remoteControl = {
-      home = "${config.home.homeDirectory}/Documents/claude";
-      nix = "/etc/nix-darwin";
-    };
     ghostty.fontSize = 11;
     ideavim.enable = true;
     tmux.showBattery = true;
