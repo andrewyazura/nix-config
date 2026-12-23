@@ -226,6 +226,7 @@ in
                   class = "cs2";
                 };
                 immediate = true;
+                confine_pointer = true;
               }
             ];
           }
