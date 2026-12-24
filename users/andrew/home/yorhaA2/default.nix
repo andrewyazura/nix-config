@@ -24,8 +24,14 @@
         sopsFile = ../../../../secrets/ssh-config;
         format = "binary";
       };
+      tofu-env = {
+        sopsFile = ../../../../secrets/tofu-env;
+        format = "binary";
+      };
     };
   };
+
+  home.sessionVariables.TOFU_ENV = config.sops.secrets.tofu-env.path;
 
   programs = {
     ssh = {

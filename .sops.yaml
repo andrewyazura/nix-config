@@ -131,3 +131,10 @@ creation_rules:
     - age:
       - *yorha2b
     format: binary
+
+  - path_regex: secrets/tofu-env
+    key_groups:
+    - age:
+      - *yorha2b
+      - *yorhaA2
+    format: dotenv

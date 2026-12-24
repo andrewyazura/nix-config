@@ -44,6 +44,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    terranix = {
+      url = "github:terranix/terranix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     attic.url = "github:zhaofengli/attic/7a19204df10d606c5070e6bb72615c3461900c05";
     beast-music-app.url = "git+ssh://git@github.com/yaroslavpashynskyi/BeastMusic.git";
     bingo-app.url = "git+ssh://git@github.com/andrewyazura/bingo.git";
@@ -63,6 +68,7 @@
       nixpkgs,
       nix-darwin,
       deploy-rs,
+      terranix,
       ...
     }:
     let
@@ -106,6 +112,56 @@
             inputs.sops-nix.darwinModules.sops
           ];
         };
+
+      tofuAppFor =
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          tofu = pkgs.opentofu.withPlugins (p: [
+            p.tailscale_tailscale
+          ]);
+          terraformConfiguration = terranix.lib.terranixConfiguration {
+            inherit system;
+            modules = [ ./infra ];
+          };
+          script = pkgs.writeShellApplication {
+            name = "tofu";
+            runtimeInputs = [
+              pkgs.coreutils
+              pkgs.git
+              tofu
+            ];
+            text = ''
+              root=$(git rev-parse --show-toplevel)
+              dir="$root/infra"
+              tofu_env="''${TOFU_ENV:-''${XDG_CONFIG_HOME:-$HOME/.config}/sops-nix/secrets/tofu-env}"
+              if [ -r "$tofu_env" ]; then
+                set -a
+                # shellcheck disable=SC1090
+                source "$tofu_env"
+                set +a
+              fi
+              install -m 644 ${terraformConfiguration} "$dir/config.tf.json"
+              marker="$dir/.terraform/.nix-tofu-path"
+              if [ "''${1:-}" = "init" ]; then
+                rm -f "$dir/.terraform.lock.hcl"
+                tofu -chdir="$dir" "$@"
+                printf '%s\n' "${tofu}" > "$marker"
+                exit 0
+              fi
+              if [ ! -d "$dir/.terraform" ] || [ "$(cat "$marker" 2>/dev/null || true)" != "${tofu}" ]; then
+                rm -f "$dir/.terraform.lock.hcl"
+                tofu -chdir="$dir" init -input=false
+                printf '%s\n' "${tofu}" > "$marker"
+              fi
+              exec tofu -chdir="$dir" "$@"
+            '';
+          };
+        in
+        {
+          type = "app";
+          program = "${script}/bin/tofu";
+        };
     in
     {
       nixosConfigurations = {
@@ -132,9 +188,17 @@
         system: nixpkgs.legacyPackages.${system}.nixfmt-tree
       );
 
-      apps.x86_64-linux.deploy-rs = {
-        type = "app";
-        program = "${nixpkgs.legacyPackages.x86_64-linux.deploy-rs}/bin/deploy";
+      apps = {
+        x86_64-linux = {
+          deploy-rs = {
+            type = "app";
+            program = "${nixpkgs.legacyPackages.x86_64-linux.deploy-rs}/bin/deploy";
+          };
+          tofu = tofuAppFor "x86_64-linux";
+        };
+        aarch64-darwin = {
+          tofu = tofuAppFor "aarch64-darwin";
+        };
       };
 
       checks = {

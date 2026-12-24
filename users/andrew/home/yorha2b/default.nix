@@ -28,10 +28,17 @@
         sopsFile = ../../../../secrets/google-calendar-env;
         format = "binary";
       };
+      tofu-env = {
+        sopsFile = ../../../../secrets/tofu-env;
+        format = "binary";
+      };
     };
   };
 
-  home.sessionVariables.GOOGLE_CALENDAR_ENV = config.sops.secrets.google-calendar-env.path;
+  home.sessionVariables = {
+    GOOGLE_CALENDAR_ENV = config.sops.secrets.google-calendar-env.path;
+    TOFU_ENV = config.sops.secrets.tofu-env.path;
+  };
 
   programs = {
     ssh = {
