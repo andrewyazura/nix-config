@@ -19,6 +19,7 @@
     ./ollama
     ./oo7
     ./profiles
+    ./rex
     ./sunshine
     ./tailscale
     ./uxplay

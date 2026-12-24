@@ -39,6 +39,11 @@
       url = "github:hyprwm/Hyprland";
     };
 
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     sidra = {
       url = "github:wimpysworld/sidra/6dca7c5ed711754f7aac2dd8d3dfe84021eb61e6";
       inputs.nixpkgs.follows = "nixpkgs";

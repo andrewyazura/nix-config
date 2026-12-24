@@ -26,6 +26,7 @@
     };
 
     oo7.enable = true;
+    rex.enable = true;
     sunshine.enable = true;
     tailscale.enable = true;
     uxplay.enable = true;

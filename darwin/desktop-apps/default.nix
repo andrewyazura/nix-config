@@ -20,6 +20,7 @@ in
       "ghostty"
       "google-chrome"
       "moonlight"
+      "rex-app"
       "signal"
       "slack"
       "spotify"
