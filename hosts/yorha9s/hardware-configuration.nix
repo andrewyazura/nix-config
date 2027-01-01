@@ -42,6 +42,7 @@
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/ee5e3822-71ad-453b-afa0-c9ba6adf0dc4";
     fsType = "ext4";
+    neededForBoot = true;
   };
 
   swapDevices = [ ];
