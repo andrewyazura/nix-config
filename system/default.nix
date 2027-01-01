@@ -1,5 +1,6 @@
 {
   imports = [
+    ./attic-push
     ./audio
     ./beammp-server
     ./cs2-server

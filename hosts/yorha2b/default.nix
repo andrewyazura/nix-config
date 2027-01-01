@@ -16,6 +16,11 @@
       gaming.enable = true;
     };
 
+    attic-push = {
+      enable = true;
+      packages = [ inputs.ghostty.packages.x86_64-linux.default ];
+    };
+
     gnome.enable = false;
     hyprland.enable = true;
     logitech-g920.enable = true;
