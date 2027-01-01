@@ -2,12 +2,14 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 with lib;
 let
   cfg = config.modules.ghostty;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  ghostty = inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default;
   mock = pkgs.emptyDirectory // {
     meta = {
       mainProgram = "ghostty";
@@ -53,7 +55,7 @@ in
     programs.ghostty = {
       enable = true;
       enableZshIntegration = true;
-      package = if isDarwin then mock else pkgs.ghostty;
+      package = if isDarwin then mock else ghostty;
 
       settings = {
         theme = "Gruvbox Dark";
